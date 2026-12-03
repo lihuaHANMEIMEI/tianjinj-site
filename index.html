@@ -1398,7 +1398,7 @@ const SFX=(()=>{ let ctx=null, lastTear=0; const B={};
     fopen(){ if(!muted) play("fopen",0,null,VOL); },
     fclose(){ if(!muted) play("fclose",0,null,VOL*.9); },
     tuck(){ if(!muted) play(B.tuck?"tuck":"fopen",0,null,VOL*.55,B.tuck?1:1.18); },
-    place(){}, soft(){}, clip(){}, lift(){}, swoosh(){}
+    place(){}, soft(){}, clip(){}, lift(){ if(!muted) play("turn",.02,.42,VOL*.5,1.22); }, swoosh(){}
   }; })();
 addEventListener("pointerdown",()=>SFX.unlock(),{capture:true});
 queueMicrotask(()=>{ const m=document.createElement("button"); m.type="button"; m.className="sndbtn";
