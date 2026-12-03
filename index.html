@@ -1393,7 +1393,7 @@ const SFX=(()=>{ let ctx=null, lastTear=0; const B={};
     tearStart, tearStop,
     tear(amount){ if(loop){ lvl=Math.min(1.4,lvl+amount*22); } },
     tearAll(){ if(!muted) play("tear",0,null,VOL); },
-    flip(){}, tape(){},
+    flip(){ if(!muted) play("turn",0,null,VOL*.85,.94+Math.random()*.12); }, tape(){},
     click(){ if(!muted) play("click",0,null,VOL*.8); },
     fopen(){ if(!muted) play("fopen",0,null,VOL); },
     fclose(){ if(!muted) play("fclose",0,null,VOL*.9); },
