@@ -401,7 +401,7 @@ html:has(.camp){overflow-x:clip}
 .cbook-tag{display:block;margin-top:18px;padding-left:64px;text-align:left;white-space:nowrap;font:400 11px/16px var(--plex);letter-spacing:.04em;color:#7B5F5D;text-transform:none}
 .cbook:hover{transform:rotate(-2deg) translateY(-4px)}
 .cbook{transition:transform .3s cubic-bezier(.2,.8,.3,1)}
-.cbook-clip{line-height:0;pointer-events:none;transform:rotate(-34deg);transform-origin:50% 80%}
+.cbook-clip{line-height:0;pointer-events:none;transform:rotate(-7deg);transform-origin:50% 80%}
 .cbook-clip img{width:70px;height:auto;filter:drop-shadow(0 3px 3px rgba(30,15,10,.35))}
 .bkview{position:fixed;inset:0;z-index:400;display:grid;place-items:center}
 .bkbg{position:absolute;inset:0;background:rgba(42,30,27,.78);backdrop-filter:blur(3px)}
@@ -1442,7 +1442,7 @@ function campHTML(){
     <span class="tclip cc1" style="left:36px;top:592px">${CLIP_SVG}</span>
     <button class="cbook" type="button" aria-label="Open the Camp Horizon schedule booklet" style="left:1228px;top:${640+180}px">
       <i class="cbook-edge r"></i><i class="cbook-edge b"></i><img src="${MEDIA}jinjin-tian-camp-horizon-schedule-cover-thumb.webp" alt="Camp Horizon 2025 event schedule booklet"><i class="cbook-tex"></i><i class="cbook-staple" style="top:24%"></i><i class="cbook-staple" style="top:72%"></i></button>
-    <span class="cbook-clip" style="left:1252px;top:${640+180-44}px"><img src="${RCLIP}" alt=""></span>`;
+    <span class="cbook-clip" style="left:1240px;top:${640+180-45}px"><img src="${RCLIP}" alt=""></span>`;
 }
 /* overlays stack like real sheets: a new one goes on top; picking one that is underneath just lifts off what lies above it */
 let ovBusy=Promise.resolve();
@@ -1524,7 +1524,7 @@ function openBook(){
     an.onfinish=()=>{ i=j; show(); leaf.remove(); busy=false; }; };
   v.querySelector(".next").onclick=()=>turn(1); v.querySelector(".prev").onclick=()=>turn(-1);
   R.onclick=()=>turn(1); L.onclick=()=>i===SPREADS.length-1?close():turn(-1);
-  const close=()=>{ removeEventListener("keydown",key,true); v.animate([{opacity:1},{opacity:0}],{duration:240,fill:"forwards"}).onfinish=()=>v.remove(); };
+  const close=()=>{ removeEventListener("keydown",key,true); SFX.tuck(); v.animate([{opacity:1},{opacity:0}],{duration:240,fill:"forwards"}).onfinish=()=>v.remove(); };
   const key=e=>{ if(e.key==="ArrowRight"){e.preventDefault();turn(1);} else if(e.key==="ArrowLeft"){e.preventDefault();turn(-1);} else if(e.key==="Escape"){e.preventDefault();e.stopImmediatePropagation();close();} };
   addEventListener("keydown",key,true);
   v.querySelector(".bkclose").onclick=close; v.querySelector(".bkbg").onclick=close;
