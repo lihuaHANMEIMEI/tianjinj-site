@@ -1524,7 +1524,7 @@ function openBook(){
     an.onfinish=()=>{ i=j; show(); leaf.remove(); busy=false; }; };
   v.querySelector(".next").onclick=()=>turn(1); v.querySelector(".prev").onclick=()=>turn(-1);
   R.onclick=()=>turn(1); L.onclick=()=>i===SPREADS.length-1?close():turn(-1);
-  const close=()=>{ removeEventListener("keydown",key,true); SFX.tuck(); v.animate([{opacity:1},{opacity:0}],{duration:240,fill:"forwards"}).onfinish=()=>v.remove(); };
+  const close=()=>{ removeEventListener("keydown",key,true); SFX.fclose(); v.animate([{opacity:1},{opacity:0}],{duration:240,fill:"forwards"}).onfinish=()=>v.remove(); };
   const key=e=>{ if(e.key==="ArrowRight"){e.preventDefault();turn(1);} else if(e.key==="ArrowLeft"){e.preventDefault();turn(-1);} else if(e.key==="Escape"){e.preventDefault();e.stopImmediatePropagation();close();} };
   addEventListener("keydown",key,true);
   v.querySelector(".bkclose").onclick=close; v.querySelector(".bkbg").onclick=close;
