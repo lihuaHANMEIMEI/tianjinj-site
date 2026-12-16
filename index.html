@@ -1410,9 +1410,9 @@ function tFill(by,H){
   const r0=Y(372)-Y(227), pitch=Math.round((Y(817)-Y(372))/3), rows=[0,1,2,3].map(k=>r0+k*pitch);
   const list=T3.map((p,k)=>{ const tt=p.h?`<a href="${p.h}" target="_blank" rel="noopener">${p.t} <i>↗</i></a>`:`<span>${p.t} <i>↗</i></span>`;
     return `<div class="trow" style="left:${Math.round((pw-S(42)-186)/2)}px;top:${rows[k]}px;grid-template-columns:${S(42)}px 186px"><span class="tno">${pad(k+1)}</span><b>${tt}</b><p>${p.d}</p></div>`; }).join("");
-  const ts=S(72), tg=S(6), tx=X(690), ty=Y(398), at=(c,r)=>[tx+c*(ts+tg),ty+r*(ts+tg)];
+  const ts=S(72), tg=S(6), tx=X(690), ty=H-1-2*(ts+tg)+Math.round(tg/2), at=(c,r)=>[tx+c*(ts+tg),ty+r*(ts+tg)];
   const sq=[["w",0,0,1],["w",0,1,2],["g",1,1],["g",0,2],["w",1,2,3],["w",1,3,4]];
-  const tiles=sq.map(([k,c,r,n],i)=>{const [x,y]=at(c,r); return `<div class="tsq drop ${k==="g"?"blank":""}" style="--d:${3300+i*110}ms;--r:0deg;left:${x}px;top:${y}px;width:${ts}px;height:${ts}px">${k==="w"?`<img src="${MEDIA}jinjin-tian-3d-wave-${pad(n)}.webp" alt="" loading="lazy">`:""}</div>`}).join("");
+  const tiles=sq.map(([k,c,r,n],i)=>{const [x,y]=at(c,r); return `<div class="tsq drop ${k==="g"?"blank":""}" style="--d:${3300+i*110}ms;--r:0deg;left:${x}px;top:${y}px;width:${ts}px;height:${ts}px">${k==="w"?`<img src="${MEDIA}jinjin-tian-3d-print-${pad(n)}.webp" alt="" loading="lazy">`:""}</div>`}).join("");
   const front=`<div class="fill tfill" style="left:0;top:0;width:1250px;height:${T_BOTTOM}px">
       <i class="tcrease" style="left:${L}px;width:${R-L}px;top:${H-1}px"></i>
       <svg class="seq tcurve" style="--d:3000ms;left:${X(625)}px;top:${Y(270)}px;width:${S(310)}px;height:${Y(966)-Y(270)}px" viewBox="0 0 368 827" preserveAspectRatio="none" fill="none" aria-hidden="true"><path d="M25.2523 0.249536C-39.6675 4.14273 32.2949 63.4618 121.606 118.023C210.917 172.584 171.735 278.322 91.2241 275.28C-14.4731 263.331 246.866 228.913 269.224 407.78C277.724 475.78 217.963 423.78 179.224 507.78C152.224 566.325 305.019 568.406 358.224 520.78C420.224 465.28 155.016 541.011 205.724 624.279C253.224 702.28 181.724 794.779 112.224 826.28" stroke-width=".5" stroke="#848484" vector-effect="non-scaling-stroke"/></svg>
