@@ -478,6 +478,13 @@ html:has(.camp){overflow-x:clip}
   box-shadow:0 1px 1px rgba(60,40,30,.12),0 10px 22px -10px rgba(60,40,30,.35);color:#984536}
 .xtext{position:absolute;color:#984536;text-transform:none;pointer-events:none}
 .xtext a{pointer-events:auto}
+.xtext .trow{position:absolute;display:grid;align-items:baseline;row-gap:14px}
+.xtext .trow .tno{grid-column:1;font:600 11px/1 var(--plex);letter-spacing:.02em;color:#984536}
+.xtext .trow b{grid-column:2;font:600 12px/1 var(--plex);letter-spacing:.02em}
+.xtext .trow p{grid-column:2;margin:0;font:400 10px/1.5 var(--plex);letter-spacing:.01em;color:#984536}
+.xtext .trow a,.xtext .trow span{color:#984536;text-decoration:none;border:0}
+.xtext .trow a:hover{text-decoration:underline;text-underline-offset:3px}
+.xtext .trow i{font-style:normal;margin-left:8px}
 .tcrease{position:absolute;height:3px;pointer-events:none;background:linear-gradient(rgba(70,62,30,.16),rgba(70,62,30,.16) 1px,rgba(255,252,235,.35) 1px,rgba(255,252,235,.35) 2px,transparent 2px);box-shadow:0 -6px 10px -6px rgba(60,50,20,.12),0 6px 10px -6px rgba(255,255,240,.18)}
 .tnote.up{transform:translateY(-100%)}
 .xuan .tlab{position:absolute;font:400 10px/1 var(--plex);letter-spacing:.04em;color:#984536;text-transform:none}
@@ -1392,8 +1399,7 @@ function tFill(by,H){
   const pw=S(358), ph=Y(955)-Y(227);
   const r0=Y(372)-Y(227), pitch=Math.round((Y(817)-Y(372))/3), rows=[0,1,2,3].map(k=>r0+k*pitch);
   const list=T3.map((p,k)=>{ const tt=p.h?`<a href="${p.h}" target="_blank" rel="noopener">${p.t} <i>↗</i></a>`:`<span>${p.t} <i>↗</i></span>`;
-    return `<span class="seq tno" style="--d:${2350+k*160}ms;left:${S(40)}px;top:${rows[k]}px">${pad(k+1)}</span>
-      <div class="seq titem" style="--d:${2400+k*160}ms;left:${S(162)}px;top:${rows[k]}px"><b>${tt}</b><p>${p.d}</p></div>`; }).join("");
+    return `<div class="seq trow" style="--d:${2350+k*160}ms;left:${S(40)}px;top:${rows[k]}px;grid-template-columns:${S(122)}px 186px"><span class="tno">${pad(k+1)}</span><b>${tt}</b><p>${p.d}</p></div>`; }).join("");
   const ts=S(72), tg=S(6), tx=X(690), ty=Y(398), at=(c,r)=>[tx+c*(ts+tg),ty+r*(ts+tg)];
   const sq=[["w",0,0,1],["w",0,1,2],["g",1,1],["g",0,2],["w",1,2,3],["w",1,3,4]];
   const tiles=sq.map(([k,c,r,n],i)=>{const [x,y]=at(c,r); return `<div class="tsq drop ${k==="g"?"blank":""}" style="--d:${3300+i*110}ms;--r:0deg;left:${x}px;top:${y}px;width:${ts}px;height:${ts}px">${k==="w"?`<img src="${MEDIA}jinjin-tian-3d-wave-${pad(n)}.webp" alt="" loading="lazy">`:""}</div>`}).join("");
