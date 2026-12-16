@@ -485,6 +485,14 @@ html:has(.camp){overflow-x:clip}
 .xtext .trow a,.xtext .trow span{color:#984536;text-decoration:none;border:0}
 .xtext .trow a:hover{text-decoration:underline;text-underline-offset:3px}
 .xtext .trow i{font-style:normal;margin-left:8px}
+@keyframes placeDownT{
+  0%  {opacity:0;transform:translate(34px,-40px) rotate(4.2deg) scale(1.035)}
+  18% {opacity:1}
+  55% {transform:translate(4px,-3px) rotate(.1deg) scale(1.006)}
+  70% {transform:translate(-1.5px,1px) rotate(-1.25deg) scale(1)}
+  84% {transform:translate(.5px,0) rotate(-.65deg)}
+  100%{opacity:1;transform:none}}
+:is(.act,.mact).filled .xtext.drop{animation-name:placeDownT}
 .tcrease{position:absolute;height:3px;pointer-events:none;background:linear-gradient(rgba(70,62,30,.16),rgba(70,62,30,.16) 1px,rgba(255,252,235,.35) 1px,rgba(255,252,235,.35) 2px,transparent 2px);box-shadow:0 -6px 10px -6px rgba(60,50,20,.12),0 6px 10px -6px rgba(255,255,240,.18)}
 .tnote.up{transform:translateY(-100%)}
 .xuan .tlab{position:absolute;font:400 10px/1 var(--plex);letter-spacing:.04em;color:#984536;text-transform:none}
@@ -1399,7 +1407,7 @@ function tFill(by,H){
   const pw=S(358), ph=Y(955)-Y(227);
   const r0=Y(372)-Y(227), pitch=Math.round((Y(817)-Y(372))/3), rows=[0,1,2,3].map(k=>r0+k*pitch);
   const list=T3.map((p,k)=>{ const tt=p.h?`<a href="${p.h}" target="_blank" rel="noopener">${p.t} <i>↗</i></a>`:`<span>${p.t} <i>↗</i></span>`;
-    return `<div class="seq trow" style="--d:${2350+k*160}ms;left:${S(40)}px;top:${rows[k]}px;grid-template-columns:${S(122)}px 186px"><span class="tno">${pad(k+1)}</span><b>${tt}</b><p>${p.d}</p></div>`; }).join("");
+    return `<div class="trow" style="left:${S(40)}px;top:${rows[k]}px;grid-template-columns:${S(122)}px 186px"><span class="tno">${pad(k+1)}</span><b>${tt}</b><p>${p.d}</p></div>`; }).join("");
   const ts=S(72), tg=S(6), tx=X(690), ty=Y(398), at=(c,r)=>[tx+c*(ts+tg),ty+r*(ts+tg)];
   const sq=[["w",0,0,1],["w",0,1,2],["g",1,1],["g",0,2],["w",1,2,3],["w",1,3,4]];
   const tiles=sq.map(([k,c,r,n],i)=>{const [x,y]=at(c,r); return `<div class="tsq drop ${k==="g"?"blank":""}" style="--d:${3300+i*110}ms;--r:0deg;left:${x}px;top:${y}px;width:${ts}px;height:${ts}px">${k==="w"?`<img src="${MEDIA}jinjin-tian-3d-wave-${pad(n)}.webp" alt="" loading="lazy">`:""}</div>`}).join("");
@@ -1407,12 +1415,12 @@ function tFill(by,H){
       <i class="tcrease" style="left:${L}px;width:${R-L}px;top:${H-1}px"></i>
       <svg class="seq tcurve" style="--d:3000ms;left:${X(625)}px;top:${Y(270)}px;width:${S(310)}px;height:${Y(966)-Y(270)}px" viewBox="0 0 368 827" preserveAspectRatio="none" fill="none" aria-hidden="true"><path d="M25.2523 0.249536C-39.6675 4.14273 32.2949 63.4618 121.606 118.023C210.917 172.584 171.735 278.322 91.2241 275.28C-14.4731 263.331 246.866 228.913 269.224 407.78C277.724 475.78 217.963 423.78 179.224 507.78C152.224 566.325 305.019 568.406 358.224 520.78C420.224 465.28 155.016 541.011 205.724 624.279C253.224 702.28 181.724 794.779 112.224 826.28" stroke-width=".5" stroke="#848484" vector-effect="non-scaling-stroke"/></svg>
       <div class="xuan drop" style="--d:1750ms;--r:-.8deg;left:${X(230)}px;top:${Y(227)}px;width:${pw}px;height:${ph}px">
-        <svg class="seq" style="--d:2150ms;position:absolute;left:5%;top:${S(24)}px;width:91.5%;height:auto" viewBox="0 0 391 122" fill="none" aria-hidden="true"><path d="M333.425 121.326C275.48 62.811 450.026 62.8701 367.704 95.1152C285.382 127.36 97.0924 78.0456 141.112 55.0221C171.879 35.6495 151.574 5.55604 94.1018 11.5419C36.6299 17.5278 -16.6809 17.6995 5.23437 0.156252" stroke-width=".4" stroke="#848484" vector-effect="non-scaling-stroke"/></svg>
-        <span class="seq tlab" style="--d:2250ms;right:${S(10)}px;top:${S(10)}px">projects</span>
-        <span class="ttape seq" style="--d:3150ms;left:${S(326)}px;top:${Y(345)-Y(227)}px">${TAPE3}</span>
-        <span class="ttape seq" style="--d:3250ms;left:${S(333)}px;top:${Y(700)-Y(227)}px">${TAPE3}</span>
+        <svg style="position:absolute;left:5%;top:${S(24)}px;width:91.5%;height:auto" viewBox="0 0 391 122" fill="none" aria-hidden="true"><path d="M333.425 121.326C275.48 62.811 450.026 62.8701 367.704 95.1152C285.382 127.36 97.0924 78.0456 141.112 55.0221C171.879 35.6495 151.574 5.55604 94.1018 11.5419C36.6299 17.5278 -16.6809 17.6995 5.23437 0.156252" stroke-width=".4" stroke="#848484" vector-effect="non-scaling-stroke"/></svg>
+        <span class="tlab" style="right:${S(10)}px;top:${S(10)}px">projects</span>
+        <span class="ttape seq" style="--d:2550ms;left:${S(326)}px;top:${Y(345)-Y(227)}px">${TAPE3}</span>
+        <span class="ttape seq" style="--d:2700ms;left:${S(333)}px;top:${Y(700)-Y(227)}px">${TAPE3}</span>
       </div>
-      <div class="xtext" style="left:${X(230)}px;top:${Y(227)}px;width:${pw}px;height:${ph}px">${list}</div>
+      <div class="xtext drop" style="--d:1750ms;--r:0deg;left:${X(230)}px;top:${Y(227)}px;width:${pw}px;height:${ph}px">${list}</div>
       ${tiles}
       <p class="seq tnote up" style="--d:3900ms;left:${at(1,0)[0]+S(10)}px;top:${at(1,1)[1]-S(24)}px;width:${S(114)}px">I model products, interiors and game assets in Blender, and texture them in Substance 3D Painter. I like designing objects people would actually hold, then lighting them so the materials feel real.</p>
       <p class="seq tnote r" style="--d:4100ms;left:${tx+ts-S(92)}px;top:${at(0,3)[1]+S(10)}px;width:${S(92)}px">Most of these began as school and team projects at Lethbridge Polytechnic. I keep my files clean and clearly named, so teammates can drop the assets straight into Unity.</p>
