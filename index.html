@@ -471,6 +471,24 @@ html:has(.camp){overflow-x:clip}
 .lifted .wtape img{transition:opacity .25s ease,transform .3s ease;opacity:0!important;transform:translate(-8px,-12px) rotate(-10deg)!important;animation:none!important}
 .gposter.lifted{box-shadow:none}
 .gfill .zoomit,.gfill a,.gfill button{pointer-events:auto}
+.tfill{pointer-events:none;color:var(--printLight)}
+.tfill a{pointer-events:auto}
+.tfill .tcurve{position:absolute;overflow:visible}
+.xuan{position:absolute;text-transform:none;background-color:#E6E1D4;background-image:var(--xs),var(--xf);background-size:420px 420px,80px 80px;
+  box-shadow:0 1px 1px rgba(60,40,30,.12),0 10px 22px -10px rgba(60,40,30,.35);color:#984536}
+.xuan .tlab{position:absolute;font:400 10px/1 var(--plex);letter-spacing:.04em;color:#984536;text-transform:none}
+.xuan .tno{position:absolute;font:400 9.5px/1.4 var(--plex);letter-spacing:.06em;color:rgba(152,69,54,.7)}
+.xuan .titem{position:absolute;width:176px}
+.xuan .titem b{display:block;font:600 10px/1.4 var(--plex);letter-spacing:.03em;margin:0 0 20px}
+.xuan .titem a,.xuan .titem span{color:#984536;text-decoration:none;border:0}
+.xuan .titem a:hover{text-decoration:underline;text-underline-offset:3px;border:0}
+.xuan .titem i{font-style:normal;margin-left:8px}
+.xuan .titem p{margin:0;font:400 9.5px/1.45 var(--plex);letter-spacing:.01em;color:#984536}
+.xuan .ttape{position:absolute;line-height:0;z-index:2}
+.tsq{position:absolute;overflow:hidden;background:#D1D0D0;background-image:var(--xf);background-size:80px 80px}
+.tsq img{width:100%;height:100%;object-fit:cover;display:block}
+.tnote{position:absolute;margin:0;font:400 9.5px/1.3 var(--plex);letter-spacing:.01em;color:#7B5F5D;text-transform:none;hyphens:none}
+.tnote.r{text-align:right}
 .gext{filter:drop-shadow(0 22px 34px rgba(60,30,20,.26))}
 .lite .gext{filter:none}
 .gleaf{position:absolute;background:#E6E1D6;background-image:var(--grain);background-size:128px 128px;background-blend-mode:soft-light;border-radius:2px;
@@ -1284,7 +1302,7 @@ const FILL={
       </div>`;
     return {back,front:front+card};
   },
-  "3d":(by,H)=>kitFill(by,H,KIT["3d"]),
+  "3d":(by,H)=>tFill(by,H),
   web:(by,H)=>kitFill(by,H,KIT.web),
   graphic:(by,H)=>gFill2(by,H)
 };
@@ -1343,6 +1361,53 @@ function gFill2(by,H){
   const cw=R-L, ext2=ext+30, ep=`M0 0 H${cw} V${ext2-r} Q${cw} ${ext2} ${cw-r} ${ext2} H${r} Q0 ${ext2} 0 ${ext2-r} Z`;
   const covExt=`<svg class="gext" viewBox="0 0 ${cw} ${ext2}" style="position:absolute;left:0;top:calc(100% - 30px);width:${cw}px;height:${ext2}px;overflow:visible;visibility:hidden" aria-hidden="true">${shape(ep,css("--f4"))}</svg>`;
   return {back,front,covExt};
+}
+/* ---------- folder 04 · 3D (her layout): a rice-paper project list, a cluster of square prints and two notes ---------- */
+const T_BOTTOM=1124;
+
+const XUAN=(()=>{try{
+  const mk=(w,f)=>{const c=document.createElement("canvas");c.width=c.height=w;const x=c.getContext("2d");f(x,w);return c.toDataURL()};
+  const fine=mk(160,(x,w)=>{const d=x.createImageData(w,w);for(let i=0;i<d.data.length;i+=4){if(Math.random()<.41)d.data[i+3]=(Math.random()*34)|0;}x.putImageData(d,0,0)});
+  const speck=mk(420,(x,w)=>{x.fillStyle=x.strokeStyle="#000";
+    for(let i=0;i<64;i++){x.globalAlpha=.1+Math.random()*.32;const r=.4+Math.random()*1.4;x.beginPath();x.ellipse(Math.random()*w,Math.random()*w,r,r*(.45+Math.random()*.6),Math.random()*3,0,7);x.fill();}
+    x.lineWidth=.5;for(let i=0;i<20;i++){x.globalAlpha=.07+Math.random()*.13;const a=Math.random()*w,b=Math.random()*w;x.beginPath();x.moveTo(a,b);x.quadraticCurveTo(a+Math.random()*16-8,b+Math.random()*16-8,a+Math.random()*26-13,b+Math.random()*26-13);x.stroke();}});
+  const r=document.documentElement.style; r.setProperty("--xf",`url(${fine})`); r.setProperty("--xs",`url(${speck})`);
+  return {fine,speck};}catch(e){return {fine:"",speck:""}}})();
+const T3=[
+  {t:"Yin-Yang Fish",h:"projects/yin-yang-dynamic-poster-case-study/",d:"Two fish that circle like yin and yang, animated with Geometry Nodes in Blender for a poster about critical thinking."},
+  {t:"Focus Watch",h:"projects/focus-watch-case-study/",d:"A smartwatch concept that helps you stay focused. Sapphire glass, a metal case and a leather strap, lit so each material reads clearly."},
+  {t:"Game Assets",h:"projects/game-assets-case-study/",d:"The burger stall world and its customers for our team's Unity game: a little girl, a regular, a picky diner and the cheerful chef."},
+  {t:"More Models",h:"",d:"Low-poly animals, a small farmhouse and a classical Chinese table, made as modelling and texturing studies."}];
+const TAPE3=`<svg width="97" height="55" viewBox="0 0 88 50" fill="none" aria-hidden="true"><g clip-path="url(#t3clip)"><path d="M0 25.3455L76.2714 1.20693L80.6403 5.0687L79.2888 10.7409L83.6576 14.6026L82.3061 20.2748L86.6749 24.1366L9.45008 48.5768L9.54647 42.253L5.47937 39.3446L6.83089 33.6725L2.16032 28.8573L0 25.3455Z" fill="#BC9962" fill-opacity="0.46"/><path d="M4.41699 26.0454L74.9681 3.71727M11.405 44.8115L81.0027 22.7851" stroke="#F2D8A8" stroke-opacity="0.52"/></g><defs><clipPath id="t3clip"><rect width="84" height="25" fill="white" transform="translate(0 25.3455) rotate(-17.5616)"/></clipPath></defs></svg>`;
+function tFill(by,H){
+  const X=x=>Math.round(L+(x-44)*1.0996), Y=y=>Math.round(by+(y-82)*1.1167), S=v=>Math.round(v*1.1);
+  const back=`<div class="fill" style="left:0;top:0;width:1250px;height:${H}px">
+      <div class="seq rule" style="--d:0ms;left:${X(74)}px;right:${1250-X(1118)}px;top:${by+44}px"></div>
+      <div class="seq row" style="--d:120ms;left:${X(74)}px;right:${1250-X(1118)}px;top:${by+66}px"><span>Product · Interior · Game Assets · Texturing</span><span>School &amp; Team Projects / 2024</span><span>File 04 ↗</span></div>
+    </div>`;
+  const pw=S(358), ph=Y(955)-Y(227);
+  const rows=[372,499,658,817].map(y=>Y(y)-Y(227));
+  const list=T3.map((p,k)=>{ const tt=p.h?`<a href="${p.h}" target="_blank" rel="noopener">${p.t} <i>↗</i></a>`:`<span>${p.t} <i>↗</i></span>`;
+    return `<span class="seq tno" style="--d:${2350+k*160}ms;left:${S(40)}px;top:${rows[k]}px">${pad(k+1)}</span>
+      <div class="seq titem" style="--d:${2400+k*160}ms;left:${S(162)}px;top:${rows[k]}px"><b>${tt}</b><p>${p.d}</p></div>`; }).join("");
+  const sq=[["w",690,398,66,1],["w",690,477,73,2],["g",775,474,76],["g",690,554,76],["w",777,556,72,3],["w",782,645,66,4]];
+  const tiles=sq.map(([k,x,y,s,n],i)=>`<div class="tsq drop ${k==="g"?"blank":""}" style="--d:${3300+i*110}ms;--r:0deg;left:${X(x)}px;top:${Y(y)}px;width:${S(s)}px;height:${S(s)}px">${k==="w"?`<img src="${MEDIA}jinjin-tian-3d-wave-${pad(n)}.webp" alt="" loading="lazy">`:""}</div>`).join("");
+  const front=`<div class="fill tfill" style="left:0;top:0;width:1250px;height:${T_BOTTOM}px">
+      <svg class="seq tcurve" style="--d:3000ms;left:${X(625)}px;top:${Y(270)}px;width:${S(310)}px;height:${Y(966)-Y(270)}px" viewBox="0 0 368 827" preserveAspectRatio="none" fill="none" aria-hidden="true"><path d="M25.2523 0.249536C-39.6675 4.14273 32.2949 63.4618 121.606 118.023C210.917 172.584 171.735 278.322 91.2241 275.28C-14.4731 263.331 246.866 228.913 269.224 407.78C277.724 475.78 217.963 423.78 179.224 507.78C152.224 566.325 305.019 568.406 358.224 520.78C420.224 465.28 155.016 541.011 205.724 624.279C253.224 702.28 181.724 794.779 112.224 826.28" stroke-width=".5" stroke="#848484" vector-effect="non-scaling-stroke"/></svg>
+      <div class="xuan drop" style="--d:1750ms;--r:-.8deg;left:${X(230)}px;top:${Y(227)}px;width:${pw}px;height:${ph}px">
+        <svg class="seq" style="--d:2150ms;position:absolute;left:0;top:${S(6)}px;width:100%;height:auto" viewBox="0 0 424 89" fill="none" aria-hidden="true"><path d="M367.951 88.1291C299.189 35.7543 484.241 18.0517 401.007 58.5396C317.774 99.0274 111.979 69.0779 155.761 41.6708C185.952 19.2481 160.654 -8.65386 100.475 3.15535C40.2961 14.9645 -16.2001 20.5603 4.83531 0.860026" stroke-width=".7" stroke="#848484" vector-effect="non-scaling-stroke"/></svg>
+        <span class="seq tlab" style="--d:2250ms;right:${S(8)}px;top:${S(12)}px">projects</span>
+        ${list}
+        <span class="ttape seq" style="--d:3150ms;left:${S(326)}px;top:${Y(345)-Y(227)}px">${TAPE3}</span>
+        <span class="ttape seq" style="--d:3250ms;left:${S(333)}px;top:${Y(700)-Y(227)}px">${TAPE3}</span>
+      </div>
+      ${tiles}
+      <p class="seq tnote" style="--d:3900ms;left:${X(787)}px;top:${Y(229)}px;width:${S(114)}px">I model products, interiors and game assets in Blender, and texture them in Substance 3D Painter. I like designing objects people would actually hold, then lighting them so the materials feel real.</p>
+      <p class="seq tnote r" style="--d:4100ms;left:${X(672)}px;top:${Y(660)}px;width:${S(92)}px">Most of these began as school and team projects at Lethbridge Polytechnic. I keep my files clean and clearly named, so teammates can drop the assets straight into Unity.</p>
+      <div class="seq row" style="--d:4400ms;left:${X(74)}px;right:${1250-X(1118)}px;top:${Y(985)}px"><span>Modeling · Texturing · Lighting · Rendering</span><span>Blender · Substance 3D Painter · Unity</span><span>File 04 ↗</span></div>
+      <div class="seq rule" style="--d:4500ms;left:${X(74)}px;right:${1250-X(1118)}px;top:${Y(1004)}px"></div>
+    </div>`;
+  return {back,front};
 }
 /* Tutorial Poster: clipped on top of the Product Poster page — first the notes sheet, then the poster; tab 01 takes them off again */
 const CLIP_SVG=`<svg width="60" height="61" viewBox="0 0 70 71" fill="none" aria-hidden="true"><path d="M26.6284 15.081L60.5298 46.2556C69.7757 54.7577 59.1771 66.2834 49.9312 57.7813L10.6364 21.6471C-2.4619 9.60239 12.1112 -6.24542 25.2095 5.7993L37.8463 16.2036" stroke-width="3" stroke="#9E7B70" style="filter:drop-shadow(0 4px 2px rgba(0,0,0,.25))"/></svg>`;
@@ -1983,7 +2048,7 @@ async function activate(key){
   const f=FOLDERS.find(x=>x.key===key), w=warm(key), H=+w.dataset.h, z0=f.el.style.zIndex;
   if(fresh) await frame();                         // first paint happens before anything moves
   active={f,w,z0}; stage.classList.add("active");
-  if(f.key!=="about"&&FILL[f.key]){extraH=f.key==="graphic"?OPEN_TOP+G_BOTTOM+40:OPEN_ROOM;fit();}
+  if(f.key!=="about"&&FILL[f.key]){extraH=f.key==="graphic"?OPEN_TOP+G_BOTTOM+40:f.key==="3d"?OPEN_TOP+T_BOTTOM+40:OPEN_ROOM;fit();}
   const st=stage.getBoundingClientRect().top+scrollY-50; if(scrollY>st+20) window.scrollTo({top:st,behavior:"auto"});
   const cov=w.querySelector(".cov"), low=w.querySelector(".lower");
   if(f.key==="about"){
