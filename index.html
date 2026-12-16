@@ -496,7 +496,7 @@ html:has(.camp){overflow-x:clip}
 :is(.act,.mact).filled .xtext.drop{animation:placeDownT .8s cubic-bezier(.2,.75,.25,1) calc(var(--d,0ms) * var(--sp,1)) both}
 :is(.act,.mact).filled .xuan.drop{animation:placeDownS .8s cubic-bezier(.2,.75,.25,1) calc(var(--d,0ms) * var(--sp,1)) both}
 .tcrease{position:absolute;height:3px;pointer-events:none;background:linear-gradient(rgba(70,62,30,.16),rgba(70,62,30,.16) 1px,rgba(255,252,235,.35) 1px,rgba(255,252,235,.35) 2px,transparent 2px);box-shadow:0 -6px 10px -6px rgba(60,50,20,.12),0 6px 10px -6px rgba(255,255,240,.18)}
-.tnote.up{transform:translateY(-100%)}
+.tnote b{display:block;margin:0 0 8px;font:600 10.5px/1.3 var(--plex);letter-spacing:.04em;color:#984536}
 .xuan .tlab{position:absolute;font:400 10px/1 var(--plex);letter-spacing:.04em;color:#984536;text-transform:none}
 .xtext .tno{position:absolute;font:600 12px/1.3 var(--plex);letter-spacing:.02em;color:#984536}
 .xtext .titem{position:absolute;width:186px}
@@ -506,7 +506,7 @@ html:has(.camp){overflow-x:clip}
 .xtext .titem i{font-style:normal;margin-left:8px}
 .xtext .titem p{margin:0;font:400 10px/1.5 var(--plex);letter-spacing:.01em;color:#984536}
 .xuan .ttape{position:absolute;line-height:0;z-index:2}
-.tsq{position:absolute;overflow:hidden;background:#D8D0C4;background-image:var(--xf);background-size:80px 80px}
+.tsq{position:absolute;overflow:hidden;background:#D1D0D0;background-image:var(--xf);background-size:80px 80px}
 .tsq img{width:100%;height:100%;object-fit:cover;display:block}
 .tnote{position:absolute;margin:0;font:400 10px/1.5 var(--plex);letter-spacing:.01em;color:#7D5857;text-transform:none;hyphens:none}
 .tnote.r{text-align:right}
@@ -1412,7 +1412,7 @@ function tFill(by,H){
     return `<div class="trow" style="left:${Math.round((pw-S(42)-186)/2)}px;top:${rows[k]}px;grid-template-columns:${S(42)}px 186px"><span class="tno">${pad(k+1)}</span><b>${tt}</b><p>${p.d}</p></div>`; }).join("");
   const ts=S(72), tg=S(6), tx=X(690), ty=H-1-2*(ts+tg)+Math.round(tg/2), at=(c,r)=>[tx+c*(ts+tg),ty+r*(ts+tg)];
   const sq=[["w",0,0,1],["w",0,1,2],["g",1,1],["g",0,2],["w",1,2,3],["w",1,3,4]];
-  const tiles=sq.map(([k,c,r,n],i)=>{const [x,y]=at(c,r); return `<div class="tsq drop ${k==="g"?"blank":""}" style="--d:${3300+i*110}ms;--r:0deg;left:${x}px;top:${y}px;width:${ts}px;height:${ts}px">${k==="w"?`<img src="${MEDIA}jinjin-tian-3d-print-${pad(n)}.webp" alt="" loading="lazy">`:""}</div>`}).join("");
+  const tiles=sq.map(([k,c,r,n],i)=>{const [x,y]=at(c,r); return `<div class="tsq drop ${k==="g"?"blank":""}" style="--d:${3300+i*110}ms;--r:0deg;left:${x}px;top:${y}px;width:${ts}px;height:${ts}px">${k==="w"?`<img src="${MEDIA}jinjin-tian-3d-tile-${pad(n)}.webp" alt="" loading="lazy">`:""}</div>`}).join("");
   const front=`<div class="fill tfill" style="left:0;top:0;width:1250px;height:${T_BOTTOM}px">
       <i class="tcrease" style="left:${L}px;width:${R-L}px;top:${H-1}px"></i>
       <svg class="seq tcurve" style="--d:3000ms;left:${X(625)}px;top:${Y(270)}px;width:${S(310)}px;height:${Y(966)-Y(270)}px" viewBox="0 0 368 827" preserveAspectRatio="none" fill="none" aria-hidden="true"><path d="M25.2523 0.249536C-39.6675 4.14273 32.2949 63.4618 121.606 118.023C210.917 172.584 171.735 278.322 91.2241 275.28C-14.4731 263.331 246.866 228.913 269.224 407.78C277.724 475.78 217.963 423.78 179.224 507.78C152.224 566.325 305.019 568.406 358.224 520.78C420.224 465.28 155.016 541.011 205.724 624.279C253.224 702.28 181.724 794.779 112.224 826.28" stroke-width=".5" stroke="#848484" vector-effect="non-scaling-stroke"/></svg>
@@ -1424,8 +1424,8 @@ function tFill(by,H){
       </div>
       <div class="xtext drop" style="--d:1750ms;--r:0deg;left:${X(230)}px;top:${Y(227)}px;width:${pw}px;height:${ph}px">${list}</div>
       ${tiles}
-      <p class="seq tnote up" style="--d:3900ms;left:${at(1,0)[0]+S(20)}px;top:${at(1,1)[1]-S(44)}px;width:${S(132)}px">I model products, interiors and game assets in Blender, and texture them in Substance 3D Painter. I like designing objects people would actually hold, then lighting them so the materials feel real.</p>
-      <p class="seq tnote r" style="--d:4100ms;left:${tx+ts-S(12)-S(102)}px;top:${at(0,3)[1]+S(14)}px;width:${S(102)}px">Most of these began as school and team projects at Lethbridge Polytechnic. I keep my files clean and clearly named, so teammates can drop the assets straight into Unity.</p>
+      <div class="seq tnote" style="--d:3900ms;left:${at(1,0)[0]+ts+S(34)}px;top:${ty}px;width:${S(170)}px"><b>What I make</b>Products, interiors and game-ready assets. I model in Blender, texture in Substance 3D Painter and bring the pieces into Unity, from first block-out to final render.</div>
+      <div class="seq tnote" style="--d:4100ms;left:${at(1,0)[0]+ts+S(34)}px;top:${at(0,2)[1]}px;width:${S(170)}px"><b>How I work</b>I start from the person who will hold or use the object. I keep the forms simple, let materials and light carry the detail, and leave files clean enough for a team to pick up straight away.</div>
       <div class="seq row" style="--d:4400ms;left:${X(74)}px;right:${1250-X(1118)}px;top:${Y(985)}px"><span>Modeling · Texturing · Lighting · Rendering</span><span>Blender · Substance 3D Painter · Unity</span><span>File 04 ↗</span></div>
       <div class="seq rule" style="--d:4500ms;left:${X(74)}px;right:${1250-X(1118)}px;top:${Y(1004)}px"></div>
     </div>`;
