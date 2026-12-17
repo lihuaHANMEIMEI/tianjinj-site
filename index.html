@@ -496,7 +496,7 @@ html:has(.camp){overflow-x:clip}
 :is(.act,.mact).filled .xtext.drop{animation:placeDownT .8s cubic-bezier(.2,.75,.25,1) calc(var(--d,0ms) * var(--sp,1)) both}
 :is(.act,.mact).filled .xuan.drop{animation:placeDownS .8s cubic-bezier(.2,.75,.25,1) calc(var(--d,0ms) * var(--sp,1)) both}
 .tcrease{position:absolute;height:3px;pointer-events:none;background:linear-gradient(rgba(70,62,30,.16),rgba(70,62,30,.16) 1px,rgba(255,252,235,.35) 1px,rgba(255,252,235,.35) 2px,transparent 2px);box-shadow:0 -6px 10px -6px rgba(60,50,20,.12),0 6px 10px -6px rgba(255,255,240,.18)}
-.tnote b{display:block;margin:0 0 8px;font:600 10.5px/1.3 var(--plex);letter-spacing:.04em;color:#984536}
+.tnote b{display:block;margin:0 0 18px;font:600 10.5px/1.3 var(--plex);letter-spacing:.04em;color:#984536}
 .xuan .tlab{position:absolute;font:400 10px/1 var(--plex);letter-spacing:.04em;color:#984536;text-transform:none}
 .xtext .tno{position:absolute;font:600 12px/1.3 var(--plex);letter-spacing:.02em;color:#984536}
 .xtext .titem{position:absolute;width:186px}
@@ -1424,8 +1424,8 @@ function tFill(by,H){
       </div>
       <div class="xtext drop" style="--d:1750ms;--r:0deg;left:${X(230)}px;top:${Y(227)}px;width:${pw}px;height:${ph}px">${list}</div>
       ${tiles}
-      <div class="seq tnote" style="--d:3900ms;left:${at(1,0)[0]+ts+S(34)}px;top:${ty}px;width:${S(170)}px"><b>What I make</b>Products, interiors and game-ready assets. I model in Blender, texture in Substance 3D Painter and bring the pieces into Unity, from first block-out to final render.</div>
-      <div class="seq tnote" style="--d:4100ms;left:${at(1,0)[0]+ts+S(34)}px;top:${at(0,2)[1]}px;width:${S(170)}px"><b>How I work</b>I start from the person who will hold or use the object. I keep the forms simple, let materials and light carry the detail, and leave files clean enough for a team to pick up straight away.</div>
+      <div class="seq tnote" style="--d:3900ms;left:${at(1,0)[0]+ts+S(38)}px;top:${at(1,1)[1]}px;width:${S(122)}px"><b>What I make</b>Products, interiors and game-ready assets. I model in Blender, texture in Substance 3D Painter and bring the pieces into Unity, from first block-out to final render.</div>
+      <div class="seq tnote" style="--d:4100ms;left:${at(1,0)[0]+ts}px;top:${at(1,3)[1]+ts+S(82)}px;width:${S(122)}px"><b>How I work</b>I start from the person who will hold or use the object. I keep the forms simple, let materials and light carry the detail, and leave files clean enough for a team to pick up straight away.</div>
       <div class="seq row" style="--d:4400ms;left:${X(74)}px;right:${1250-X(1118)}px;top:${Y(985)}px"><span>Modeling · Texturing · Lighting · Rendering</span><span>Blender · Substance 3D Painter · Unity</span><span>File 04 ↗</span></div>
       <div class="seq rule" style="--d:4500ms;left:${X(74)}px;right:${1250-X(1118)}px;top:${Y(1004)}px"></div>
     </div>`;
