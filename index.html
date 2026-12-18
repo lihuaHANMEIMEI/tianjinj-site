@@ -1591,13 +1591,13 @@ function watchZoomIn(card){
   const from=card.getBoundingClientRect(), vh=innerHeight, vw=innerWidth;
   const H=Math.min(vh*.84,860), Wd=Math.round(H*262/362);
   const z=document.createElement("div"); z.className="wzoom";
-  z.innerHTML=`<div class="wzcard" style="width:${Wd}px;height:${H}px"><div class="wzshot"></div><div class="wzt"><b>Focus Watch</b><span>Wear your focus.</span><span>A watch that notices when your mind drifts.</span></div>
-    <div class="wzb"><span>Sapphire · Steel · Leather</span><span>Product concept, modelled in Blender</span><b>Focus Watch</b></div>
-    <span class="wzcap">02 &nbsp;/&nbsp; Focus Watch</span><span class="wzhint">drag to turn · scroll to zoom · click to put back</span></div>`;
+  z.innerHTML=`<div class="wzcard" style="width:${Wd}px;height:${H}px"><div class="wzshot"></div><div class="wzt"><b>Focus Watch</b><span>Wear your focus.</span></div>
+    <div class="wzb"><span>Sapphire · Steel · Leather</span><b>Focus Watch</b></div>
+    <span class="wzcap">02 &nbsp;/&nbsp; Focus Watch</span></div>`;
   document.body.appendChild(z);
   const big=z.querySelector(".wzcard"), shot=z.querySelector(".wzshot");
   const home=still?null:W3.canvas.parentElement;
-  if(still){ const im=still.cloneNode(); im.className="wzimg"; shot.appendChild(im); z.querySelector(".wzhint").textContent="click to put back"; }
+  if(still){ const im=still.cloneNode(); im.className="wzimg"; shot.appendChild(im); }
   else { shot.appendChild(W3.canvas); W3.fit(shot); W3.ctl.enableZoom=true; W3.ctl.minDistance=W3.R*.45; W3.ctl.maxDistance=W3.R*2.4; }
   const to=big.getBoundingClientRect(), sc=from.width/to.width;
   card.style.visibility="hidden";
