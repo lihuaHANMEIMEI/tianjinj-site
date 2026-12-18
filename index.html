@@ -537,6 +537,12 @@ html:has(.camp){overflow-x:clip}
 .w3d.still{cursor:zoom-in}
 .w3d.still img{display:block;width:100%;height:100%;object-fit:cover}
 .wzshot .wzimg{display:block;width:100%;height:100%;object-fit:cover}
+.wzt,.wzb{position:absolute;z-index:2;pointer-events:none;color:#984536;display:flex;flex-direction:column;gap:7px}
+.wzt{left:calc(5.3% + 26px);top:calc(3.9% + 28px)}
+.wzb{right:calc(5.3% + 26px);bottom:calc(15% + 44px);align-items:flex-end;text-align:right}
+.wzt b,.wzb b{font:600 26px/1 var(--plex);letter-spacing:.06em;text-transform:uppercase}
+.wzt b{margin-bottom:8px}.wzb b{margin-top:8px}
+.wzt span,.wzb span{font:500 11px/1.3 var(--plex);letter-spacing:.04em}
 .tcrease{position:absolute;height:3px;pointer-events:none;background:linear-gradient(rgba(70,62,30,.16),rgba(70,62,30,.16) 1px,rgba(255,252,235,.35) 1px,rgba(255,252,235,.35) 2px,transparent 2px);box-shadow:0 -6px 10px -6px rgba(60,50,20,.12),0 6px 10px -6px rgba(255,255,240,.18)}
 .tnote b{display:block;margin:0 0 18px;font:600 10.5px/1.3 var(--plex);letter-spacing:.04em;color:#984536}
 .xuan .tlab{position:absolute;font:400 10px/1 var(--plex);letter-spacing:.04em;color:#984536;text-transform:none}
@@ -1475,15 +1481,15 @@ function tFill(by,H){
 }
 /* ---------- 04 · Focus Watch: a notebook of notes goes down, then a print with the live 3D model is taped on top ---------- */
 const WATCH_NOTES=[
-  ["Overview","A smartwatch concept that helps people stay focused. It reads two signals from the skin, HRV and EDA, to notice when attention drifts, and still looks like a calm, everyday watch."],
-  ["Four parts","Sapphire crystal on top for scratch resistance. A metal case for structure. A crown on the side to set the time and focus modes. A strap in vegan leather or suede."],
-  ["Two dials","The main dial tells the time. The sub-dial sets and tracks a focus session. A sensor underneath combines HRV and EDA, two signals widely used to measure focus."],
-  ["Fixing the blur","My first render looked soft. The sapphire and metal had their roughness set too high, so I lowered it until the glass and steel read crisp."]];
+  ["The problem","Our attention breaks many times an hour, and most focus apps live on the same phone that distracts us. I wanted a focus tool you never have to unlock."],
+  ["The idea","A calm, analog-looking smartwatch that quietly tracks how focused you are. No screen to check: a second dial shows your focus session at a glance."],
+  ["How it works","Turn the crown to start a focus session and the sub-dial counts it down. A sensor on the back reads HRV and EDA, two signals used in cognitive science to measure focus."],
+  ["Making it","Modelled in Blender in four parts: sapphire crystal, metal case, crown and a vegan leather or suede strap. Early renders looked soft, so I lowered the roughness until glass and steel read crisp."]];
 function watchHTML(){
   const [a,b,c,d]=WATCH_NOTES, sec=([h,p])=>`<section><b>${h}</b><p>${p}</p></section>`;
   return `<div class="wbook" style="--r:-3deg;left:639px;top:470px;width:580px;height:404px">
-      <div class="wpage l">${sec(a)}${sec(b)}<span class="wfoot">Focus Watch · case notes</span></div>
-      <div class="wpage r">${sec(c)}${sec(d)}<span class="wfoot r">Modelled in Blender</span></div>
+      <div class="wpage l">${sec(a)}${sec(b)}<span class="wfoot">Focus Watch · product design</span></div>
+      <div class="wpage r">${sec(c)}${sec(d)}<span class="wfoot r">Blender · Cycles</span></div>
       <i class="wgutter"></i></div>
     <div class="wcard" style="--r:5deg;left:664px;top:478px;width:262px;height:362px">
       <div class="wshot"><div class="w3d still"><img src="${MEDIA}jinjin-tian-focus-watch-still.webp" alt="Focus Watch, rendered in Blender Cycles"></div></div>
@@ -1585,7 +1591,9 @@ function watchZoomIn(card){
   const from=card.getBoundingClientRect(), vh=innerHeight, vw=innerWidth;
   const H=Math.min(vh*.84,860), Wd=Math.round(H*262/362);
   const z=document.createElement("div"); z.className="wzoom";
-  z.innerHTML=`<div class="wzcard" style="width:${Wd}px;height:${H}px"><div class="wzshot"></div><span class="wzcap">02 &nbsp;/&nbsp; Focus Watch</span><span class="wzhint">drag to turn · scroll to zoom · click to put back</span></div>`;
+  z.innerHTML=`<div class="wzcard" style="width:${Wd}px;height:${H}px"><div class="wzshot"></div><div class="wzt"><b>Focus Watch</b><span>Wear your focus.</span><span>A watch that notices when your mind drifts.</span></div>
+    <div class="wzb"><span>Sapphire · Steel · Leather</span><span>Product concept, modelled in Blender</span><b>Focus Watch</b></div>
+    <span class="wzcap">02 &nbsp;/&nbsp; Focus Watch</span><span class="wzhint">drag to turn · scroll to zoom · click to put back</span></div>`;
   document.body.appendChild(z);
   const big=z.querySelector(".wzcard"), shot=z.querySelector(".wzshot");
   const home=still?null:W3.canvas.parentElement;
