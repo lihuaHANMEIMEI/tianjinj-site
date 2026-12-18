@@ -1495,7 +1495,7 @@ async function watch3D(host){
   const W=host.clientWidth||230, H=host.clientHeight||280;
   const r=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true}); r.setPixelRatio(Math.min(2,devicePixelRatio||1)); r.setSize(W,H);
   r.toneMapping=THREE.ACESFilmicToneMapping; r.toneMappingExposure=1; r.outputColorSpace=THREE.SRGBColorSpace;
-  host.appendChild(r.domElement);
+  r.setClearColor(0xdddbd5,1); host.appendChild(r.domElement);
   const scene=new THREE.Scene(), pm=new THREE.PMREMGenerator(r);
   /* a photo-studio environment: dark floor, light ceiling and two soft boxes, so metal shows real highlights and shadows */
   const studio=new THREE.Scene();
@@ -1516,19 +1516,24 @@ async function watch3D(host){
   const m=g.scene, box=new THREE.Box3().setFromObject(m), size=box.getSize(new THREE.Vector3()), mid=box.getCenter(new THREE.Vector3());
   m.position.sub(mid); scene.add(m);
   /* finishes to match her Cycles render: dark polished sapphire bezel, brushed steel, black leather */
+  /* a pebbled-leather bump texture, drawn once */
+  const grain=(()=>{ const c=document.createElement("canvas"); c.width=c.height=512; const x=c.getContext("2d"); x.fillStyle="#808080"; x.fillRect(0,0,512,512);
+    for(let i=0;i<5200;i++){ const r=2+Math.random()*5.5, v=90+Math.random()*120|0; x.fillStyle=`rgba(${v},${v},${v},.55)`; x.beginPath(); x.ellipse(Math.random()*512,Math.random()*512,r,r*(.7+Math.random()*.5),Math.random()*3,0,7); x.fill(); }
+    const t=new THREE.CanvasTexture(c); t.wrapS=t.wrapT=THREE.RepeatWrapping; t.repeat.set(3,3); return t; })();
   m.traverse(o=>{ if(!o.isMesh) return; const n=o.material.name;
-    if(n==="bluestone") o.material=new THREE.MeshPhysicalMaterial({name:n,color:0x1a2130,metalness:0,roughness:.05,clearcoat:1,clearcoatRoughness:.03,ior:1.77,specularIntensity:1,reflectivity:.9});
+    if(n==="bluestone") o.material=new THREE.MeshPhysicalMaterial({name:n,color:0xfff3ea,metalness:0,roughness:.03,transmission:1,thickness:.7,ior:1.77,
+      attenuationColor:new THREE.Color(0xe2b89c),attenuationDistance:3.2,specularIntensity:1,specularColor:new THREE.Color(0xfff0e6),clearcoat:1,clearcoatRoughness:.02,dispersion:.4,flatShading:true});
     else if(n==="metal"){
-      const polished=new THREE.MeshPhysicalMaterial({name:n,color:0xd2d2d0,metalness:1,roughness:.24});
+      const polished=new THREE.MeshPhysicalMaterial({name:n,color:0xdcdcda,metalness:1,roughness:.14});
       const g=o.geometry, idx=g.index, nor=g.attributes.normal, pos=g.attributes.position;
-      if(idx&&nor&&g.attributes.uv&&idx.count>30000){ /* the big piece holds dial and case: brush only the faces that look up (the dial) */
+      if(idx&&nor&&idx.count>30000){ /* the big piece holds the dial and the case: the dial faces get a white face */
         const up=[],rest=[]; for(let i=0;i<idx.count;i+=3){ const a=idx.getX(i),b=idx.getX(i+1),c=idx.getX(i+2); const ny=(nor.getY(a)+nor.getY(b)+nor.getY(c))/3, px=(pos.getX(a)+pos.getX(b)+pos.getX(c))/3, pz=(pos.getZ(a)+pos.getZ(b)+pos.getZ(c))/3; (ny>.9&&Math.hypot(px,pz)<.7?up:rest).push(a,b,c); }
         g.setIndex([...rest,...up]); g.clearGroups(); g.addGroup(0,rest.length,0); g.addGroup(rest.length,up.length,1);
-        o.material=[polished,new THREE.MeshPhysicalMaterial({name:n,color:0xc8c8c6,metalness:1,roughness:.3,anisotropy:.8})];
+        o.material=[polished,new THREE.MeshPhysicalMaterial({name:"dial",color:0xf4f2ee,metalness:0,roughness:.42,clearcoat:.4,clearcoatRoughness:.2})];
       } else o.material=polished;
     }
-    else if(n==="strap") o.material=new THREE.MeshPhysicalMaterial({name:n,color:0x141414,metalness:0,roughness:.58,sheen:.35,sheenRoughness:.7,sheenColor:new THREE.Color(0x3a3a3a)});
-    else if(n==="Material.001") o.material=new THREE.MeshStandardMaterial({name:n,color:0x050505,roughness:.4});
+    else if(n==="strap") o.material=new THREE.MeshPhysicalMaterial({name:n,color:0x8e8d8a,metalness:0,roughness:.85,bumpMap:grain,bumpScale:4,sheen:.25,sheenRoughness:.8,sheenColor:new THREE.Color(0xe8e6e2)});
+    else if(n==="Material.001") o.material=new THREE.MeshStandardMaterial({name:n,color:0x0a0a0a,roughness:.35});
   });
   const R=Math.max(size.x,size.y,size.z)*.5;
   cam.position.set(R*.42,R*.62,R*.95); cam.position.setLength(R*1.2); cam.near=R*.08; cam.far=R*8; cam.updateProjectionMatrix(); ctl.target.set(0,0,0); ctl.update();
