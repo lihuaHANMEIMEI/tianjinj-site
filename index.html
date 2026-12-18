@@ -537,12 +537,18 @@ html:has(.camp){overflow-x:clip}
 .w3d.still{cursor:zoom-in}
 .w3d.still img{display:block;width:100%;height:100%;object-fit:cover}
 .wzshot .wzimg{display:block;width:100%;height:100%;object-fit:cover}
-.wzt,.wzb{position:absolute;z-index:2;pointer-events:none;color:#984536;display:flex;flex-direction:column;gap:7px}
+.wzt,.wzb,.wst,.wsb{position:absolute;z-index:2;pointer-events:none;color:#4E4442;display:flex;flex-direction:column;gap:7px}
 .wzt{left:calc(5.3% + 26px);top:calc(3.9% + 28px)}
 .wzb{right:calc(5.3% + 26px);bottom:calc(15% + 44px);align-items:flex-end;text-align:right}
 .wzt b,.wzb b{font:600 26px/1 var(--plex);letter-spacing:.06em;text-transform:uppercase}
 .wzt b{margin-bottom:8px}.wzb b{margin-top:8px}
 .wzt span,.wzb span{font:500 11px/1.3 var(--plex);letter-spacing:.04em}
+.wst,.wsb{gap:4px;text-transform:uppercase}
+.wst{left:12px;top:13px}
+.wsb{right:12px;bottom:12px;align-items:flex-end;text-align:right}
+.wst b,.wsb b{font:600 11.5px/1 var(--plex);letter-spacing:.06em}
+.wst b{margin-bottom:3px}.wsb b{margin-top:3px}
+.wst span,.wsb span{font:500 6.5px/1.2 var(--plex);letter-spacing:.05em;text-transform:none}
 .tcrease{position:absolute;height:3px;pointer-events:none;background:linear-gradient(rgba(70,62,30,.16),rgba(70,62,30,.16) 1px,rgba(255,252,235,.35) 1px,rgba(255,252,235,.35) 2px,transparent 2px);box-shadow:0 -6px 10px -6px rgba(60,50,20,.12),0 6px 10px -6px rgba(255,255,240,.18)}
 .tnote b{display:block;margin:0 0 18px;font:600 10.5px/1.3 var(--plex);letter-spacing:.04em;color:#984536}
 .xuan .tlab{position:absolute;font:400 10px/1 var(--plex);letter-spacing:.04em;color:#984536;text-transform:none}
@@ -1492,7 +1498,7 @@ function watchHTML(){
       <div class="wpage r">${sec(c)}${sec(d)}<span class="wfoot r">Blender · Cycles</span></div>
       <i class="wgutter"></i></div>
     <div class="wcard" style="--r:5deg;left:664px;top:478px;width:262px;height:362px">
-      <div class="wshot"><div class="w3d still"><img src="${MEDIA}jinjin-tian-focus-watch-still.webp" alt="Focus Watch, rendered in Blender Cycles"></div></div>
+      <div class="wshot"><div class="w3d still"><img src="${MEDIA}jinjin-tian-focus-watch-still.webp" alt="Focus Watch, rendered in Blender Cycles"></div><div class="wst"><b>Focus Watch</b><span>Wear your focus.</span></div><div class="wsb"><span>Sapphire · Steel · Leather</span><b>Focus Watch</b></div></div>
       <span class="wcap">02 &nbsp;/&nbsp; Focus Watch</span></div>
     <span class="wtape" style="left:640px;top:470px">${TAPE3.replace(/t3clip/g,"t3clipw")}</span>`;
 }
