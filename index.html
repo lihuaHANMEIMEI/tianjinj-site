@@ -495,6 +495,33 @@ html:has(.camp){overflow-x:clip}
   100%{opacity:1;transform:rotate(var(--r,0deg));filter:none}}
 :is(.act,.mact).filled .xtext.drop{animation:placeDownT .8s cubic-bezier(.2,.75,.25,1) calc(var(--d,0ms) * var(--sp,1)) both}
 :is(.act,.mact).filled .xuan.drop{animation:placeDownS .8s cubic-bezier(.2,.75,.25,1) calc(var(--d,0ms) * var(--sp,1)) both}
+.xtext .trow .topen{all:unset;cursor:pointer;color:#984536;pointer-events:auto}
+.xtext .trow .topen:hover{text-decoration:underline;text-underline-offset:3px}
+.xtext .trow .topen i{font-style:normal;margin-left:8px}
+.wov{position:absolute;inset:0;pointer-events:none;z-index:6}
+.wbook,.wcard{position:absolute;pointer-events:auto;transform:rotate(var(--r))}
+.wbook{display:flex;filter:drop-shadow(0 1px 1px rgba(60,40,30,.12)) drop-shadow(0 14px 20px rgba(60,40,30,.26))}
+.wpage{position:relative;flex:1;text-transform:none;padding:44px 30px 30px 34px;background-color:#E4E2CD;
+  background-image:linear-gradient(rgba(110,120,95,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(110,120,95,.16) 1px,transparent 1px),var(--xf);
+  background-size:14px 14px,14px 14px,80px 80px;background-position:-1px -1px,-1px -1px,0 0;color:#5E4B49}
+.wpage.l{border-radius:3px 0 0 3px;box-shadow:inset -14px 0 18px -14px rgba(60,50,30,.35),0 3px 0 -1px #D8D5BE,0 5px 0 -2px #CDCAB2}
+.wpage.r{border-radius:0 3px 3px 0;box-shadow:inset 14px 0 18px -14px rgba(60,50,30,.35),0 3px 0 -1px #D8D5BE,0 5px 0 -2px #CDCAB2}
+.wgutter{position:absolute;left:50%;top:0;bottom:0;width:1px;background:rgba(70,60,40,.22)}
+.wpage section{margin:0 0 30px}
+.wpage b{display:block;font:600 11.5px/1.3 var(--plex);letter-spacing:.02em;color:#984536;margin:0 0 12px}
+.wpage p{margin:0;font:400 10.5px/1.55 var(--plex);letter-spacing:.01em}
+.wfoot{position:absolute;left:34px;bottom:16px;font:400 9px/1 var(--plex);letter-spacing:.14em;text-transform:uppercase;color:rgba(94,75,73,.6)}
+.wfoot.r{left:auto;right:30px}
+.wcard{text-transform:none;background:#F4EEDF;border-radius:6px;box-shadow:0 1px 1px rgba(60,40,30,.15),0 16px 26px -12px rgba(50,35,25,.45);background-image:var(--xf);background-size:80px 80px}
+.wshot{position:absolute;left:14px;right:14px;top:14px;bottom:54px;border-radius:10px;overflow:hidden;background:radial-gradient(120% 90% at 50% 35%,#ECEAE4,#CFCDC6)}
+.w3d{position:absolute;inset:0;cursor:grab}
+.w3d:active{cursor:grabbing}
+.w3d canvas{display:block;width:100%!important;height:100%!important;opacity:0;transition:opacity .6s}
+.w3d.ready canvas{opacity:1}
+.whint{position:absolute;right:10px;bottom:8px;font:400 8.5px/1 var(--plex);letter-spacing:.14em;text-transform:uppercase;color:rgba(70,60,55,.55);pointer-events:none;transition:opacity .4s}
+.w3d.used+.whint{opacity:0}
+.wcap{position:absolute;left:18px;bottom:20px;font:500 12px/1 var(--plex);letter-spacing:.22em;text-transform:uppercase;color:#4E4442}
+.wtape{position:absolute;line-height:0;z-index:3;pointer-events:none;transform:rotate(-10deg)}
 .tcrease{position:absolute;height:3px;pointer-events:none;background:linear-gradient(rgba(70,62,30,.16),rgba(70,62,30,.16) 1px,rgba(255,252,235,.35) 1px,rgba(255,252,235,.35) 2px,transparent 2px);box-shadow:0 -6px 10px -6px rgba(60,50,20,.12),0 6px 10px -6px rgba(255,255,240,.18)}
 .tnote b{display:block;margin:0 0 18px;font:600 10.5px/1.3 var(--plex);letter-spacing:.04em;color:#984536}
 .xuan .tlab{position:absolute;font:400 10px/1 var(--plex);letter-spacing:.04em;color:#984536;text-transform:none}
@@ -1396,7 +1423,7 @@ const XUAN=(()=>{try{
   return {fine,speck};}catch(e){return {fine:"",speck:""}}})();
 const T3=[
   {t:"Yin-Yang Fish",h:"projects/yin-yang-dynamic-poster-case-study/",d:"Two fish that circle like yin and yang, animated with Geometry Nodes in Blender for a poster about critical thinking."},
-  {t:"Focus Watch",h:"projects/focus-watch-case-study/",d:"A smartwatch concept that helps you stay focused. Sapphire glass, a metal case and a leather strap, lit so each material reads clearly."},
+  {t:"Focus Watch",w:"watch",h:"projects/focus-watch-case-study/",d:"A smartwatch concept that helps you stay focused. Sapphire glass, a metal case and a leather strap, lit so each material reads clearly."},
   {t:"Game Assets",h:"projects/game-assets-case-study/",d:"The burger stall world and its customers for our team's Unity game: a little girl, a regular, a picky diner and the cheerful chef."},
   {t:"More Models",h:"",d:"Low-poly animals, a small farmhouse and a classical Chinese table, made as modelling and texturing studies."}];
 const TAPE3=`<svg width="97" height="55" viewBox="0 0 88 50" fill="none" aria-hidden="true"><g clip-path="url(#t3clip)"><path d="M0 25.3455L76.2714 1.20693L80.6403 5.0687L79.2888 10.7409L83.6576 14.6026L82.3061 20.2748L86.6749 24.1366L9.45008 48.5768L9.54647 42.253L5.47937 39.3446L6.83089 33.6725L2.16032 28.8573L0 25.3455Z" fill="#BC9962" fill-opacity="0.46"/><path d="M4.41699 26.0454L74.9681 3.71727M11.405 44.8115L81.0027 22.7851" stroke="#F2D8A8" stroke-opacity="0.52"/></g><defs><clipPath id="t3clip"><rect width="84" height="25" fill="white" transform="translate(0 25.3455) rotate(-17.5616)"/></clipPath></defs></svg>`;
@@ -1408,7 +1435,7 @@ function tFill(by,H){
     </div>`;
   const pw=S(358), ph=Y(955)-Y(227);
   const r0=Y(372)-Y(227), pitch=Math.round((Y(817)-Y(372))/3), rows=[0,1,2,3].map(k=>r0+k*pitch);
-  const list=T3.map((p,k)=>{ const tt=p.h?`<a href="${p.h}" target="_blank" rel="noopener">${p.t} <i>↗</i></a>`:`<span>${p.t} <i>↗</i></span>`;
+  const list=T3.map((p,k)=>{ const tt=p.w?`<button class="topen" type="button" data-w="${p.w}">${p.t} <i>↗</i></button>`:p.h?`<a href="${p.h}" target="_blank" rel="noopener">${p.t} <i>↗</i></a>`:`<span>${p.t} <i>↗</i></span>`;
     return `<div class="trow" style="left:${Math.round((pw-S(42)-186)/2)}px;top:${rows[k]}px;grid-template-columns:${S(42)}px 186px"><span class="tno">${pad(k+1)}</span><b>${tt}</b><p>${p.d}</p></div>`; }).join("");
   const ts=S(72), tg=S(6), tx=X(690), ty=H-1-2*(ts+tg)+Math.round(tg/2), at=(c,r)=>[tx+c*(ts+tg),ty+r*(ts+tg)];
   const sq=[["w",0,0,1],["w",0,1,2],["g",1,1],["g",0,2],["w",1,2,3],["w",1,3,4]];
@@ -1431,6 +1458,75 @@ function tFill(by,H){
     </div>`;
   return {back,front};
 }
+/* ---------- 04 · Focus Watch: a notebook of notes goes down, then a print with the live 3D model is taped on top ---------- */
+const WATCH_NOTES=[
+  ["Overview","A smartwatch concept that helps people stay focused. It reads two signals from the skin, HRV and EDA, to notice when attention drifts, and still looks like a calm, everyday watch."],
+  ["Four parts","Sapphire crystal on top for scratch resistance. A metal case for structure. A crown on the side to set the time and focus modes. A strap in vegan leather or suede."],
+  ["Two dials","The main dial tells the time. The sub-dial sets and tracks a focus session. A sensor underneath combines HRV and EDA, two signals widely used to measure focus."],
+  ["Fixing the blur","My first render looked soft. The sapphire and metal had their roughness set too high, so I lowered it until the glass and steel read crisp."]];
+function watchHTML(){
+  const [a,b,c,d]=WATCH_NOTES, sec=([h,p])=>`<section><b>${h}</b><p>${p}</p></section>`;
+  return `<div class="wbook" style="--r:-3deg;left:639px;top:470px;width:580px;height:404px">
+      <div class="wpage l">${sec(a)}${sec(b)}<span class="wfoot">Focus Watch · case notes</span></div>
+      <div class="wpage r">${sec(c)}${sec(d)}<span class="wfoot r">Modelled in Blender</span></div>
+      <i class="wgutter"></i></div>
+    <div class="wcard" style="--r:5deg;left:664px;top:478px;width:262px;height:362px">
+      <div class="wshot"><div class="w3d" aria-label="3D model of the Focus Watch. Drag to turn it."></div><span class="whint">drag to turn</span></div>
+      <span class="wcap">02 &nbsp;/&nbsp; Focus Watch</span></div>
+    <span class="wtape" style="left:640px;top:470px">${TAPE3.replace(/t3clip/g,"t3clipw")}</span>`;
+}
+let W3=null;
+async function watch3D(host){
+  const base=new URL("lib/three/",document.baseURI).href;
+  const THREE=await import(base+"three.module.min.js");
+  const [{GLTFLoader},{OrbitControls},{RoomEnvironment}]=await Promise.all(["GLTFLoader","OrbitControls","RoomEnvironment"].map(n=>import(base+"addons/"+n+".js")));
+  const W=host.clientWidth||230, H=host.clientHeight||280;
+  const r=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true}); r.setPixelRatio(Math.min(2,devicePixelRatio||1)); r.setSize(W,H);
+  r.toneMapping=THREE.ACESFilmicToneMapping; r.toneMappingExposure=.92; r.outputColorSpace=THREE.SRGBColorSpace;
+  host.appendChild(r.domElement);
+  const scene=new THREE.Scene(), pm=new THREE.PMREMGenerator(r);
+  scene.environment=pm.fromScene(new RoomEnvironment(),.04).texture;
+  const key=new THREE.DirectionalLight(0xfff4e6,1.6); key.position.set(3,5,4); scene.add(key, new THREE.HemisphereLight(0xffffff,0xb8b2a4,.6));
+  const cam=new THREE.PerspectiveCamera(30,W/H,.01,100);
+  const ctl=new OrbitControls(cam,r.domElement); ctl.enableDamping=true; ctl.dampingFactor=.08; ctl.enablePan=false; ctl.enableZoom=false; ctl.autoRotate=true; ctl.autoRotateSpeed=1.4;
+  ctl.addEventListener("start",()=>{ctl.autoRotate=false; host.classList.add("used");});
+  let idle; ctl.addEventListener("end",()=>{clearTimeout(idle); idle=setTimeout(()=>ctl.autoRotate=true,2600);});
+  const g=await new GLTFLoader().loadAsync(MEDIA+"jinjin-tian-focus-watch.glb");
+  const m=g.scene, box=new THREE.Box3().setFromObject(m), size=box.getSize(new THREE.Vector3()), mid=box.getCenter(new THREE.Vector3());
+  m.position.sub(mid); scene.add(m);
+  const R=Math.max(size.x,size.y,size.z)*.5;
+  cam.position.set(R*.42,R*.62,R*.95); cam.near=R/100; cam.far=R*40; cam.updateProjectionMatrix(); ctl.target.set(0,0,0); ctl.update();
+  let alive=true; const loop=()=>{ if(!alive||!host.isConnected){ r.dispose(); return; } ctl.update(); r.render(scene,cam); requestAnimationFrame(loop); }; loop();
+  host.classList.add("ready");
+  return {stop(){alive=false;}};
+}
+function watchIn(act){
+  const f=act.querySelector(".tfill"); if(!f||f.querySelector(".wov:not([data-going])")) return;
+  const w=document.createElement("div"); w.className="wov"; w.innerHTML=watchHTML(); f.appendChild(w);
+  const bk=w.querySelector(".wbook"), cd=w.querySelector(".wcard"), tp=w.querySelector(".wtape");
+  const ease="cubic-bezier(.22,.7,.3,1)";
+  const put=(el,r,d)=>el.animate([{opacity:0,transform:`translate(30px,-44px) rotate(${r+4}deg) scale(1.035)`,filter:"drop-shadow(0 26px 22px rgba(50,35,25,.16))"},{opacity:1,transform:`rotate(${r}deg)`,filter:"none"}],{duration:760,delay:d,easing:ease,fill:"both"});
+  SFX.lift(); put(bk,-3,0);
+  setTimeout(()=>w.isConnected&&SFX.lift(),900); put(cd,5,900);
+  tp.animate([{opacity:1,clipPath:"inset(0 100% 0 0)"},{opacity:1,clipPath:"inset(0 0 0 0)"}],{duration:380,delay:1600,easing:"cubic-bezier(.3,.6,.3,1)",fill:"both"});
+  const host=w.querySelector(".w3d");
+  setTimeout(()=>{ if(w.isConnected) watch3D(host).then(v=>W3=v).catch(e=>{host.classList.add("fail"); console.warn("3D",e);}); },700);
+}
+async function watchOut(act){
+  const w=act.querySelector(".tfill .wov:not([data-going])"); if(!w) return; w.dataset.going=1; SFX.fclose();
+  const off=(el,r,d)=>el.animate([{opacity:1,transform:`rotate(${r}deg)`},{opacity:0,transform:`translate(30px,-46px) rotate(${r+5}deg) scale(1.03)`}],{duration:460,delay:d,easing:"cubic-bezier(.5,0,.75,.4)",fill:"forwards"});
+  w.querySelector(".wtape").animate([{opacity:1},{opacity:0}],{duration:200,fill:"forwards"});
+  off(w.querySelector(".wcard"),5,80); const a=off(w.querySelector(".wbook"),-3,380);
+  await a.finished; W3&&W3.stop(); W3=null; w.remove();
+}
+document.addEventListener("click",e=>{
+  const b=e.target.closest(".topen");
+  const act=e.target.closest(".act,.mact");
+  if(b){ e.stopPropagation(); SFX.click(); const open=act&&act.querySelector(".tfill .wov:not([data-going])"); open?watchOut(act):watchIn(act); return; }
+  if(!act) return; const ov=act.querySelector(".tfill .wov:not([data-going])"); if(!ov) return;
+  if(!e.target.closest(".wbook,.wcard")){ e.stopPropagation(); watchOut(act); }
+},true);
+addEventListener("keydown",e=>{ if(e.key!=="Escape") return; const a=document.querySelector(".tfill .wov:not([data-going])"); if(a){ watchOut(a.closest(".act,.mact")); } });
 /* Tutorial Poster: clipped on top of the Product Poster page — first the notes sheet, then the poster; tab 01 takes them off again */
 const CLIP_SVG=`<svg width="60" height="61" viewBox="0 0 70 71" fill="none" aria-hidden="true"><path d="M26.6284 15.081L60.5298 46.2556C69.7757 54.7577 59.1771 66.2834 49.9312 57.7813L10.6364 21.6471C-2.4619 9.60239 12.1112 -6.24542 25.2095 5.7993L37.8463 16.2036" stroke-width="3" stroke="#9E7B70" style="filter:drop-shadow(0 4px 2px rgba(0,0,0,.25))"/></svg>`;
 const TUT=[["01 Brand Colours & Typography","I followed CTLI’s brand guidelines for colours and fonts, balancing readability with visual appeal."],
