@@ -501,15 +501,12 @@ html:has(.camp){overflow-x:clip}
 .wov{position:absolute;inset:0;pointer-events:none;z-index:6}
 .wbook,.wcard{position:absolute;pointer-events:auto;transform:rotate(var(--r))}
 .wbook{display:flex;filter:drop-shadow(0 1px 1px rgba(60,40,30,.12)) drop-shadow(0 14px 20px rgba(60,40,30,.26))}
-.wpage{position:relative;flex:1;text-transform:none;padding:44px 30px 30px 34px;background-color:#E4E2CD;
+.wpage{position:relative;flex:1;text-transform:none;padding:0;background-color:#E4E2CD;
   background-image:linear-gradient(rgba(110,120,95,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(110,120,95,.16) 1px,transparent 1px),var(--xf);
-  background-size:14px 14px,14px 14px,80px 80px;background-position:-1px -1px,-1px -1px,0 0;color:#5E4B49}
+  background-size:19px 19px,19px 19px,80px 80px;background-position:-1px -1px,-1px -1px,0 0;color:#5E4B49}
 .wpage.l{border-radius:3px 0 0 3px;box-shadow:inset -14px 0 18px -14px rgba(60,50,30,.35),0 3px 0 -1px #D8D5BE,0 5px 0 -2px #CDCAB2}
 .wpage.r{border-radius:0 3px 3px 0;box-shadow:inset 14px 0 18px -14px rgba(60,50,30,.35),0 3px 0 -1px #D8D5BE,0 5px 0 -2px #CDCAB2}
 .wgutter{position:absolute;left:50%;top:0;bottom:0;width:1px;background:rgba(70,60,40,.22)}
-.wpage section{margin:0 0 30px}
-.wpage b{display:block;font:600 11.5px/1.3 var(--plex);letter-spacing:.02em;color:#984536;margin:0 0 12px}
-.wpage p{margin:0;font:400 10.5px/1.55 var(--plex);letter-spacing:.01em}
 .wfoot{position:absolute;left:34px;bottom:16px;font:400 9px/1 var(--plex);letter-spacing:.14em;text-transform:uppercase;color:rgba(94,75,73,.6)}
 .wfoot.r{left:auto;right:30px}
 .wcard{text-transform:none;background:#F4EEDF;border-radius:6px;box-shadow:0 1px 1px rgba(60,40,30,.15),0 16px 26px -12px rgba(50,35,25,.45);background-image:var(--xf);background-size:80px 80px}
@@ -540,15 +537,23 @@ html:has(.camp){overflow-x:clip}
 .wzt,.wzb,.wst,.wsb{position:absolute;z-index:2;pointer-events:none;color:#4E4442;display:flex;flex-direction:column;gap:7px}
 .wzt{left:calc(5.3% + 26px);top:calc(3.9% + 28px)}
 .wzb{right:calc(5.3% + 26px);bottom:calc(15% + 44px);align-items:flex-end;text-align:right}
-.wzt b,.wzb b{font:600 26px/1 var(--plex);letter-spacing:.06em;text-transform:uppercase}
+.wzt b,.wzb b{font:600 19px/1 var(--plex);letter-spacing:.06em;text-transform:uppercase}
 .wzt b{margin-bottom:8px}.wzb b{margin-top:8px}
-.wzt span,.wzb span{font:500 11px/1.3 var(--plex);letter-spacing:.04em}
+.wzt span,.wzb span{font:500 12.5px/1.3 var(--plex);letter-spacing:.04em}
 .wst,.wsb{gap:4px;text-transform:uppercase}
 .wst{left:12px;top:13px}
 .wsb{right:12px;bottom:12px;align-items:flex-end;text-align:right}
-.wst b,.wsb b{font:600 11.5px/1 var(--plex);letter-spacing:.06em}
+.wst b,.wsb b{font:600 9px/1 var(--plex);letter-spacing:.06em}
 .wst b{margin-bottom:3px}.wsb b{margin-top:3px}
-.wst span,.wsb span{font:500 6.5px/1.2 var(--plex);letter-spacing:.05em;text-transform:none}
+.wst span,.wsb span{font:500 7.2px/1.2 var(--plex);letter-spacing:.05em;text-transform:none}
+.wbook .wcs{position:absolute;left:30px;top:34px;font:600 17px/1 var(--plex);letter-spacing:.04em;text-transform:uppercase;color:#984536}
+.wbook .wcs2{position:absolute;right:26px;top:24px;font:400 8.5px/1 var(--plex);letter-spacing:.12em;text-transform:uppercase;color:#5E5651}
+.wbook .wsum{text-transform:none;position:absolute;left:31px;top:62px;width:440px;margin:0;font:400 9.5px/1.5 var(--plex);letter-spacing:.02em;color:#3E3936;z-index:2}
+.wbook .wsec{position:absolute;left:32px;right:30px;top:132px}
+.wbook .wq{display:block;width:40px;height:40px;margin:0 0 12px -2px}
+.wbook .wsec b{display:block;font:600 11px/1.3 var(--plex);letter-spacing:.02em;color:#984536;margin:0 0 14px}
+.wbook .wsec p{margin:0;max-width:200px;font:400 10px/1.55 var(--plex);letter-spacing:.01em;color:#3E3936}
+.wbook .wpn{position:absolute;left:0;right:0;bottom:16px;text-align:center;font:400 9.5px/1 var(--plex);color:#3E3936}
 .tcrease{position:absolute;height:3px;pointer-events:none;background:linear-gradient(rgba(70,62,30,.16),rgba(70,62,30,.16) 1px,rgba(255,252,235,.35) 1px,rgba(255,252,235,.35) 2px,transparent 2px);box-shadow:0 -6px 10px -6px rgba(60,50,20,.12),0 6px 10px -6px rgba(255,255,240,.18)}
 .tnote b{display:block;margin:0 0 18px;font:600 10.5px/1.3 var(--plex);letter-spacing:.04em;color:#984536}
 .xuan .tlab{position:absolute;font:400 10px/1 var(--plex);letter-spacing:.04em;color:#984536;text-transform:none}
@@ -1491,12 +1496,22 @@ const WATCH_NOTES=[
   ["The idea","A calm, analog-looking smartwatch that quietly tracks how focused you are. No screen to check: a second dial shows your focus session at a glance."],
   ["How it works","Turn the crown to start a focus session and the sub-dial counts it down. A sensor on the back reads HRV and EDA, two signals used in cognitive science to measure focus."],
   ["Making it","Modelled in Blender in four parts: sapphire crystal, metal case, crown and a vegan leather or suede strap. Early renders looked soft, so I lowered the roughness until glass and steel read crisp."]];
+let QN=0;
+function quarters(n){ /* a striped circle, filled one quarter per section: bottom-left, bottom-right, top-left, top-right */
+  const id="qs"+(QN++), g=.07, q=[[-1,0,-g,g],[0,1,g,g],[-1,0,-g,-g],[0,1,g,-g]];
+  const path=(k)=>{ const [a,b,ox,oy]=q[k], top=oy<0; const sx=a<0?-1:1, sy=top?-1:1;
+    return `<path d="M${ox} ${oy} L${ox} ${oy+sy*1} A1 1 0 0 ${sx*sy>0?0:1} ${ox+sx*1} ${oy} Z"/>`; };
+  return `<svg class="wq" viewBox="-1.1 -1.1 2.2 2.2" aria-hidden="true"><defs><pattern id="${id}" width="2.2" height=".13" patternUnits="userSpaceOnUse" y="-1.1"><rect width="2.2" height=".075" fill="#984536"/></pattern></defs>
+    <g fill="url(#${id})">${[0,1,2,3].slice(0,n).map(path).join("")}</g></svg>`; }
+const WATCH_SPREADS=[0,1];
+function spreadHTML(k){
+  const pg=(i)=>{ const [h,p]=WATCH_NOTES[i]; return `<div class="wsec">${quarters(i+1)}<b>${h}</b><p>${p}</p></div><span class="wpn">${i+1}</span>`; };
+  return k===0
+    ? `<div class="wpage l"><b class="wcs">Case Study</b>${pg(0)}</div><div class="wpage r">${pg(1)}</div><p class="wsum">Focus Watch is a smartwatch concept that reads focus through the skin, designed to look like a calm, analog watch.</p><i class="wgutter"></i>`
+    : `<div class="wpage l">${pg(2)}</div><div class="wpage r"><span class="wcs2">Case Study</span>${pg(3)}</div><i class="wgutter"></i>`;
+}
 function watchHTML(){
-  const [a,b,c,d]=WATCH_NOTES, sec=([h,p])=>`<section><b>${h}</b><p>${p}</p></section>`;
-  return `<div class="wbook" style="--r:-3deg;left:639px;top:470px;width:580px;height:404px">
-      <div class="wpage l">${sec(a)}${sec(b)}<span class="wfoot">Focus Watch · product design</span></div>
-      <div class="wpage r">${sec(c)}${sec(d)}<span class="wfoot r">Blender · Cycles</span></div>
-      <i class="wgutter"></i></div>
+  return `<div class="wbook" data-s="0" style="--r:-3deg;left:639px;top:470px;width:580px;height:404px">${spreadHTML(0)}</div>
     <div class="wcard" style="--r:5deg;left:664px;top:478px;width:262px;height:362px">
       <div class="wshot"><div class="w3d still"><img src="${MEDIA}jinjin-tian-focus-watch-still.webp" alt="Focus Watch, rendered in Blender Cycles"></div><div class="wst"><b>Focus Watch</b><span>Wear your focus.</span></div><div class="wsb"><span>Sapphire · Steel · Leather</span><b>Focus Watch</b></div></div>
       <span class="wcap">02 &nbsp;/&nbsp; Focus Watch</span></div>
@@ -1627,14 +1642,22 @@ function bookZoomIn(book){
   const from=book.getBoundingClientRect(), bw=book.offsetWidth, bh=book.offsetHeight;
   const sc=Math.min(innerWidth*.9/bw, innerHeight*.86/bh, 2.2);
   const z=document.createElement("div"); z.className="wzoom bz";
-  const copy=book.cloneNode(true); copy.classList.add("bzbook"); copy.style.cssText=`position:relative;left:auto;top:auto;width:${bw}px;height:${bh}px;transform:none`;
+  const copy=book.cloneNode(true); copy.classList.add("bzbook"); copy.innerHTML=spreadHTML(+book.dataset.s||0); copy.style.cssText=`position:relative;left:auto;top:auto;width:${bw}px;height:${bh}px;transform:none`;
   const holder=document.createElement("div"); holder.className="bzhold"; holder.style.cssText=`width:${bw*sc}px;height:${bh*sc}px`;
   copy.style.transformOrigin="0 0"; copy.style.transform=`scale(${sc})`; holder.appendChild(copy); z.appendChild(holder); document.body.appendChild(z);
   const to=holder.getBoundingClientRect(), k=from.width/to.width;
   book.style.visibility="hidden";
   holder.animate([{transform:`translate(${from.left+from.width/2-(to.left+to.width/2)}px,${from.top+from.height/2-(to.top+to.height/2)}px) scale(${k}) rotate(-3deg)`},{transform:"rotate(-1deg)"}],{duration:560,easing:"cubic-bezier(.22,.7,.3,1)",fill:"both"});
   z.animate([{background:"rgba(40,33,28,0)"},{background:"rgba(40,33,28,.42)"}],{duration:420,fill:"both"});
-  z.addEventListener("click",()=>bookZoomOut());
+  z.addEventListener("click",e=>{
+    const pg=e.target.closest(".bzbook .wpage"); if(!pg){ bookZoomOut(); return; }
+    const cur=+copy.dataset.s, nx=pg.classList.contains("r")?cur+1:cur-1;
+    if(nx<0||nx>=WATCH_SPREADS.length){ if(nx>=WATCH_SPREADS.length) bookZoomOut(); return; }
+    SFX.flip&&SFX.flip(); const dir=nx>cur?1:-1;
+    copy.animate([{opacity:1,transform:`scale(${sc}) translateX(0)`},{opacity:0,transform:`scale(${sc}) translateX(${-dir*14}px)`}],{duration:160,fill:"forwards"}).finished.then(()=>{
+      copy.dataset.s=nx; copy.innerHTML=spreadHTML(nx);
+      copy.animate([{opacity:0,transform:`scale(${sc}) translateX(${dir*14}px)`},{opacity:1,transform:`scale(${sc}) translateX(0)`}],{duration:220,fill:"forwards"}); });
+  });
   BZ={z,holder,book};
 }
 function bookZoomOut(){
