@@ -529,6 +529,11 @@ html:has(.camp){overflow-x:clip}
 .wzshot canvas{display:block;width:100%!important;height:100%!important}
 .wzcap{position:absolute;left:7%;bottom:6.4%;font:500 18px/1 var(--plex);letter-spacing:.22em;text-transform:uppercase;color:#4E4442}
 .wzhint{position:absolute;right:8%;bottom:17.2%;font:400 10px/1 var(--plex);letter-spacing:.14em;text-transform:uppercase;color:rgba(70,60,55,.55)}
+.wzoom.bz{cursor:zoom-out}
+.bzhold{position:relative}
+.bzbook{filter:none}
+.bzhold{box-shadow:0 2px 3px rgba(40,25,20,.2),0 40px 60px -20px rgba(30,20,15,.5);border-radius:3px}
+.wbook{cursor:zoom-in}
 .tcrease{position:absolute;height:3px;pointer-events:none;background:linear-gradient(rgba(70,62,30,.16),rgba(70,62,30,.16) 1px,rgba(255,252,235,.35) 1px,rgba(255,252,235,.35) 2px,transparent 2px);box-shadow:0 -6px 10px -6px rgba(60,50,20,.12),0 6px 10px -6px rgba(255,255,240,.18)}
 .tnote b{display:block;margin:0 0 18px;font:600 10.5px/1.3 var(--plex);letter-spacing:.04em;color:#984536}
 .xuan .tlab{position:absolute;font:400 10px/1 var(--plex);letter-spacing:.04em;color:#984536;text-transform:none}
@@ -1510,9 +1515,24 @@ async function watch3D(host){
   const g=await new GLTFLoader().loadAsync(MEDIA+"jinjin-tian-focus-watch.glb");
   const m=g.scene, box=new THREE.Box3().setFromObject(m), size=box.getSize(new THREE.Vector3()), mid=box.getCenter(new THREE.Vector3());
   m.position.sub(mid); scene.add(m);
+  /* finishes to match her Cycles render: dark polished sapphire bezel, brushed steel, black leather */
+  m.traverse(o=>{ if(!o.isMesh) return; const n=o.material.name;
+    if(n==="bluestone") o.material=new THREE.MeshPhysicalMaterial({name:n,color:0x1a2130,metalness:0,roughness:.05,clearcoat:1,clearcoatRoughness:.03,ior:1.77,specularIntensity:1,reflectivity:.9});
+    else if(n==="metal"){
+      const polished=new THREE.MeshPhysicalMaterial({name:n,color:0xd2d2d0,metalness:1,roughness:.24});
+      const g=o.geometry, idx=g.index, nor=g.attributes.normal, pos=g.attributes.position;
+      if(idx&&nor&&g.attributes.uv&&idx.count>30000){ /* the big piece holds dial and case: brush only the faces that look up (the dial) */
+        const up=[],rest=[]; for(let i=0;i<idx.count;i+=3){ const a=idx.getX(i),b=idx.getX(i+1),c=idx.getX(i+2); const ny=(nor.getY(a)+nor.getY(b)+nor.getY(c))/3, px=(pos.getX(a)+pos.getX(b)+pos.getX(c))/3, pz=(pos.getZ(a)+pos.getZ(b)+pos.getZ(c))/3; (ny>.9&&Math.hypot(px,pz)<.7?up:rest).push(a,b,c); }
+        g.setIndex([...rest,...up]); g.clearGroups(); g.addGroup(0,rest.length,0); g.addGroup(rest.length,up.length,1);
+        o.material=[polished,new THREE.MeshPhysicalMaterial({name:n,color:0xc8c8c6,metalness:1,roughness:.3,anisotropy:.8})];
+      } else o.material=polished;
+    }
+    else if(n==="strap") o.material=new THREE.MeshPhysicalMaterial({name:n,color:0x141414,metalness:0,roughness:.58,sheen:.35,sheenRoughness:.7,sheenColor:new THREE.Color(0x3a3a3a)});
+    else if(n==="Material.001") o.material=new THREE.MeshStandardMaterial({name:n,color:0x050505,roughness:.4});
+  });
   const R=Math.max(size.x,size.y,size.z)*.5;
-  cam.position.set(R*.42,R*.62,R*.95); cam.position.setLength(R*1.2); cam.near=R/100; cam.far=R*40; cam.updateProjectionMatrix(); ctl.target.set(0,0,0); ctl.update();
-  let alive=true; const loop=()=>{ if(!alive||!r.domElement.isConnected){ r.dispose(); return; } ctl.update(); r.render(scene,cam); requestAnimationFrame(loop); }; loop();
+  cam.position.set(R*.42,R*.62,R*.95); cam.position.setLength(R*1.2); cam.near=R*.08; cam.far=R*8; cam.updateProjectionMatrix(); ctl.target.set(0,0,0); ctl.update();
+  let alive=true; const loop=()=>{ if(!alive||!r.domElement.isConnected){ r.dispose(); return; } if(!BZ){ ctl.update(); r.render(scene,cam); } requestAnimationFrame(loop); }; loop();
   host.classList.add("ready");
   const fit=el=>{ const w=el.clientWidth, h=el.clientHeight; r.setSize(w,h); cam.aspect=w/h; cam.updateProjectionMatrix(); };
   return {stop(){alive=false;}, canvas:r.domElement, ctl, cam, R, fit};
@@ -1540,7 +1560,7 @@ document.addEventListener("click",e=>{
   const b=e.target.closest(".topen");
   const act=e.target.closest(".act,.mact");
   if(b){ e.stopPropagation(); SFX.click(); const open=act&&act.querySelector(".tfill .wov:not([data-going])"); open?watchOut(act):watchIn(act); return; }
-  if(!act||WZ) return; const ov=act.querySelector(".tfill .wov:not([data-going])"); if(!ov) return;
+  if(!act||WZ||BZ) return; const ov=act.querySelector(".tfill .wov:not([data-going])"); if(!ov) return;
   if(!e.target.closest(".wbook,.wcard")){ e.stopPropagation(); watchOut(act); }
 },true);
 addEventListener("keydown",e=>{ if(e.key!=="Escape") return; const a=document.querySelector(".tfill .wov:not([data-going])"); if(a){ watchOut(a.closest(".act,.mact")); } });
@@ -1577,6 +1597,32 @@ function watchZoomOut(){
   a.finished.then(()=>{ if(W3){ home.appendChild(W3.canvas); W3.fit(home); W3.ctl.enableZoom=false; W3.cam.position.setLength(W3.R*1.2); } card.style.visibility=""; z.remove(); });
 }
 addEventListener("keydown",e=>{ if(e.key==="Escape"&&WZ){ e.stopImmediatePropagation(); watchZoomOut(); } },true);
+/* the notebook can be lifted too: a click brings a copy to the front at reading size */
+let BZ=null;
+function bookZoomIn(book){
+  if(BZ||WZ) return; SFX.lift();
+  const from=book.getBoundingClientRect(), bw=book.offsetWidth, bh=book.offsetHeight;
+  const sc=Math.min(innerWidth*.9/bw, innerHeight*.86/bh, 2.2);
+  const z=document.createElement("div"); z.className="wzoom bz";
+  const copy=book.cloneNode(true); copy.classList.add("bzbook"); copy.style.cssText=`position:relative;left:auto;top:auto;width:${bw}px;height:${bh}px;transform:none`;
+  const holder=document.createElement("div"); holder.className="bzhold"; holder.style.cssText=`width:${bw*sc}px;height:${bh*sc}px`;
+  copy.style.transformOrigin="0 0"; copy.style.transform=`scale(${sc})`; holder.appendChild(copy); z.appendChild(holder); document.body.appendChild(z);
+  const to=holder.getBoundingClientRect(), k=from.width/to.width;
+  book.style.visibility="hidden";
+  holder.animate([{transform:`translate(${from.left+from.width/2-(to.left+to.width/2)}px,${from.top+from.height/2-(to.top+to.height/2)}px) scale(${k}) rotate(-3deg)`},{transform:"rotate(-1deg)"}],{duration:560,easing:"cubic-bezier(.22,.7,.3,1)",fill:"both"});
+  z.animate([{background:"rgba(40,33,28,0)"},{background:"rgba(40,33,28,.42)"}],{duration:420,fill:"both"});
+  z.addEventListener("click",()=>bookZoomOut());
+  BZ={z,holder,book};
+}
+function bookZoomOut(){
+  if(!BZ) return; const {z,holder,book}=BZ; BZ=null; SFX.fclose();
+  const from=book.getBoundingClientRect(), to=holder.getBoundingClientRect(), k=from.width/to.width;
+  const a=holder.animate([{transform:"rotate(-1deg)"},{transform:`translate(${from.left+from.width/2-(to.left+to.width/2)}px,${from.top+from.height/2-(to.top+to.height/2)}px) scale(${k}) rotate(-3deg)`}],{duration:480,easing:"cubic-bezier(.4,0,.3,1)",fill:"both"});
+  z.animate([{background:"rgba(40,33,28,.42)"},{background:"rgba(40,33,28,0)"}],{duration:420,fill:"both"});
+  a.finished.then(()=>{ book.style.visibility=""; z.remove(); });
+}
+document.addEventListener("click",e=>{ const bk=e.target.closest(".wov .wbook"); if(!bk||BZ||WZ) return; e.stopPropagation(); bookZoomIn(bk); },true);
+addEventListener("keydown",e=>{ if(e.key==="Escape"&&BZ){ e.stopImmediatePropagation(); bookZoomOut(); } },true);
 /* Tutorial Poster: clipped on top of the Product Poster page — first the notes sheet, then the poster; tab 01 takes them off again */
 const CLIP_SVG=`<svg width="60" height="61" viewBox="0 0 70 71" fill="none" aria-hidden="true"><path d="M26.6284 15.081L60.5298 46.2556C69.7757 54.7577 59.1771 66.2834 49.9312 57.7813L10.6364 21.6471C-2.4619 9.60239 12.1112 -6.24542 25.2095 5.7993L37.8463 16.2036" stroke-width="3" stroke="#9E7B70" style="filter:drop-shadow(0 4px 2px rgba(0,0,0,.25))"/></svg>`;
 const TUT=[["01 Brand Colours & Typography","I followed CTLI’s brand guidelines for colours and fonts, balancing readability with visual appeal."],
