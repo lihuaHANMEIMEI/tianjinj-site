@@ -554,6 +554,14 @@ html:has(.camp){overflow-x:clip}
 .wbook .wsec b{display:block;font:600 11px/1.3 var(--plex);letter-spacing:.02em;color:#984536;margin:0 0 14px}
 .wbook .wsec p{margin:0;max-width:200px;font:400 10px/1.55 var(--plex);letter-spacing:.01em;color:#3E3936}
 .wbook .wpn{position:absolute;left:0;right:0;bottom:16px;text-align:center;font:400 9.5px/1 var(--plex);color:#3E3936}
+.bzbook{perspective:2200px}
+.wleaf{position:absolute;top:0;z-index:5;transform-style:preserve-3d}
+.wleaf.fwd{transform-origin:0 50%}
+.wleaf.back{transform-origin:100% 50%}
+.wleaf .face{position:absolute!important;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:block}
+.wleaf .face.rev{transform:rotateY(180deg)}
+.wleaf .wshade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(40,30,20,.35),rgba(40,30,20,0) 60%);opacity:0}
+.wleaf.back .wshade{background:linear-gradient(270deg,rgba(40,30,20,.35),rgba(40,30,20,0) 60%)}
 .tcrease{position:absolute;height:3px;pointer-events:none;background:linear-gradient(rgba(70,62,30,.16),rgba(70,62,30,.16) 1px,rgba(255,252,235,.35) 1px,rgba(255,252,235,.35) 2px,transparent 2px);box-shadow:0 -6px 10px -6px rgba(60,50,20,.12),0 6px 10px -6px rgba(255,255,240,.18)}
 .tnote b{display:block;margin:0 0 18px;font:600 10.5px/1.3 var(--plex);letter-spacing:.04em;color:#984536}
 .xuan .tlab{position:absolute;font:400 10px/1 var(--plex);letter-spacing:.04em;color:#984536;text-transform:none}
@@ -1653,10 +1661,7 @@ function bookZoomIn(book){
     const pg=e.target.closest(".bzbook .wpage"); if(!pg){ bookZoomOut(); return; }
     const cur=+copy.dataset.s, nx=pg.classList.contains("r")?cur+1:cur-1;
     if(nx<0||nx>=WATCH_SPREADS.length){ if(nx>=WATCH_SPREADS.length) bookZoomOut(); return; }
-    SFX.flip&&SFX.flip(); const dir=nx>cur?1:-1;
-    copy.animate([{opacity:1,transform:`scale(${sc}) translateX(0)`},{opacity:0,transform:`scale(${sc}) translateX(${-dir*14}px)`}],{duration:160,fill:"forwards"}).finished.then(()=>{
-      copy.dataset.s=nx; copy.innerHTML=spreadHTML(nx);
-      copy.animate([{opacity:0,transform:`scale(${sc}) translateX(${dir*14}px)`},{opacity:1,transform:`scale(${sc}) translateX(0)`}],{duration:220,fill:"forwards"}); });
+    SFX.flip&&SFX.flip(); flipTo(copy,nx,nx>cur?1:-1);
   });
   BZ={z,holder,book};
 }
@@ -1669,6 +1674,27 @@ function bookZoomOut(){
 }
 document.addEventListener("click",e=>{ const bk=e.target.closest(".wov .wbook"); if(!bk||BZ||WZ) return; e.stopPropagation(); bookZoomIn(bk); },true);
 addEventListener("keydown",e=>{ if(e.key==="Escape"&&BZ){ e.stopImmediatePropagation(); bookZoomOut(); } },true);
+/* a real page turn: the page lifts at the gutter and swings over, showing its back */
+let FLIPPING=false;
+function flipTo(book,nx,dir){
+  if(FLIPPING) return; FLIPPING=true;
+  const tmp=document.createElement("div"); tmp.innerHTML=spreadHTML(nx);
+  const nL=tmp.querySelector(".wpage.l"), nR=tmp.querySelector(".wpage.r");
+  const cL=book.querySelector(".wpage.l"), cR=book.querySelector(".wpage.r"), sum=book.querySelector(".wsum");
+  const W=book.offsetWidth/2, H=book.offsetHeight;
+  const leaf=document.createElement("div"); leaf.className="wleaf "+(dir>0?"fwd":"back");
+  leaf.style.cssText=`left:${dir>0?W:0}px;width:${W}px;height:${H}px`;
+  const front=(dir>0?cR:cL).cloneNode(true), backPg=(dir>0?nL:nR).cloneNode(true);
+  front.classList.add("face"); backPg.classList.add("face","rev");
+  const shade=document.createElement("i"); shade.className="wshade";
+  leaf.append(front,backPg,shade); book.appendChild(leaf);
+  /* what the turning page uncovers */
+  if(dir>0) cR.replaceWith(nR.cloneNode(true)); else cL.replaceWith(nL.cloneNode(true));
+  if(sum) sum.animate([{opacity:1},{opacity:0}],{duration:160,fill:"forwards"});
+  const turn=leaf.animate([{transform:"rotateY(0deg)"},{transform:`rotateY(${dir>0?-180:180}deg)`}],{duration:780,easing:"cubic-bezier(.45,.05,.3,1)",fill:"forwards"});
+  shade.animate([{opacity:0},{opacity:.55,offset:.5},{opacity:0}],{duration:780,fill:"forwards"});
+  turn.finished.then(()=>{ book.dataset.s=nx; book.innerHTML=spreadHTML(nx); FLIPPING=false; });
+}
 /* Tutorial Poster: clipped on top of the Product Poster page — first the notes sheet, then the poster; tab 01 takes them off again */
 const CLIP_SVG=`<svg width="60" height="61" viewBox="0 0 70 71" fill="none" aria-hidden="true"><path d="M26.6284 15.081L60.5298 46.2556C69.7757 54.7577 59.1771 66.2834 49.9312 57.7813L10.6364 21.6471C-2.4619 9.60239 12.1112 -6.24542 25.2095 5.7993L37.8463 16.2036" stroke-width="3" stroke="#9E7B70" style="filter:drop-shadow(0 4px 2px rgba(0,0,0,.25))"/></svg>`;
 const TUT=[["01 Brand Colours & Typography","I followed CTLI’s brand guidelines for colours and fonts, balancing readability with visual appeal."],
