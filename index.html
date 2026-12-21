@@ -564,12 +564,15 @@ html:has(.camp){overflow-x:clip}
 .wleaf.back .wshade{background:linear-gradient(270deg,rgba(40,30,20,.35),rgba(40,30,20,0) 60%)}
 .wbook.gcover{display:block;background:#E6E1D4;background-image:var(--xf);background-size:80px 80px;border-radius:2px;cursor:zoom-in;text-transform:none;
   box-shadow:inset 0 0 0 1px rgba(120,100,80,.08);filter:drop-shadow(0 1px 1px rgba(60,40,30,.12)) drop-shadow(0 14px 20px rgba(60,40,30,.26))}
-.gcover .gline,.bzbook .gline{position:absolute;left:52.5%;top:5%;bottom:5%;width:1px;background:#984536}
-.gcover .gw,.bzbook .gw{position:absolute;font:400 25px/1 var(--plex);letter-spacing:.02em;font-variant-caps:small-caps;text-transform:none;color:#984536;background:#E6E1D4;padding:2px 0}
-.gcover .g1,.bzbook .g1{right:calc(47.5% + 8px);top:24%}
-.gcover .g2,.bzbook .g2{left:calc(52.5% - 6px);top:35%;padding-left:6px}
-.gcover .gcs,.bzbook .gcs{position:absolute;left:calc(52.5% + 7px);top:calc(35% + 34px);font:400 8.5px/1 var(--plex);letter-spacing:.12em;text-transform:uppercase;color:#4E4442}
-.gcover .gsum,.bzbook .gsum{position:absolute;right:calc(47.5% + 7px);top:calc(35% + 30px);width:86px;margin:0;text-align:right;font:400 8.5px/1.45 var(--plex);color:#3E3936}
+.gcover .gl,.bzbook .gl{position:absolute;left:52.4%;width:1px;background:#984536}
+.gcover .gl.s1,.bzbook .gl.s1{top:4%;height:18.5%}
+.gcover .gl.s2,.bzbook .gl.s2{top:27.6%;height:3.3%}
+.gcover .gl.s3,.bzbook .gl.s3{top:39.6%;bottom:4%}
+.gcover .gw,.bzbook .gw{position:absolute;font:400 24px/1 var(--plex);letter-spacing:.03em;font-variant-caps:small-caps;text-transform:none;color:#984536}
+.gcover .g1,.bzbook .g1{right:47.6%;top:23.4%}
+.gcover .g2,.bzbook .g2{left:calc(52.4% - 4px);top:32.4%}
+.gcover .gcs,.bzbook .gcs{position:absolute;left:calc(52.4% + 6px);top:38.2%;font:400 9px/1 var(--plex);letter-spacing:.1em;text-transform:uppercase;color:#4E4442}
+.gcover .gsum,.bzbook .gsum{position:absolute;right:calc(47.6% + 7px);top:42.4%;width:84px;margin:0;text-align:right;font:400 9px/1.45 var(--plex);color:#3E3936}
 .tcrease{position:absolute;height:3px;pointer-events:none;background:linear-gradient(rgba(70,62,30,.16),rgba(70,62,30,.16) 1px,rgba(255,252,235,.35) 1px,rgba(255,252,235,.35) 2px,transparent 2px);box-shadow:0 -6px 10px -6px rgba(60,50,20,.12),0 6px 10px -6px rgba(255,255,240,.18)}
 .tnote b{display:block;margin:0 0 18px;font:600 10.5px/1.3 var(--plex);letter-spacing:.04em;color:#984536}
 .xuan .tlab{position:absolute;font:400 10px/1 var(--plex);letter-spacing:.04em;color:#984536;text-transform:none}
@@ -1526,7 +1529,7 @@ const GAME_NOTES=[
   ["Team pipeline","To import cleanly into Unity, every asset shipped as a Blender file with its own texture folder, so no materials went missing across the team."]];
 const PROJ={
   watch:{notes:WATCH_NOTES,sum:"A smartwatch concept that reads focus through the skin.",book:-3,card:5,poster:{t:"Focus Watch",s:"Wear your focus.",k:"Sapphire · Steel · Leather"}},
-  game:{notes:GAME_NOTES,sum:"Environment and characters for our team's Unity game.",book:1.5,card:-4}};
+  game:{notes:GAME_NOTES,sum:"Environment and characters for our team's Unity game.",book:-.5,card:-5.5}};
 const WATCH_SPREADS=[0,1];
 function spreadHTML(k,p){
   const P=PROJ[p||"watch"];
@@ -1543,13 +1546,13 @@ function watchHTML(){
     <span class="wtape" style="left:640px;top:470px">${TAPE3.replace(/t3clip/g,"t3clipw")}</span>`;
 }
 function coverHTML(){
-  return `<i class="gline"></i><b class="gw g1">Game</b><b class="gw g2">Assets</b><span class="gcs">Case Study</span><p class="gsum">${PROJ.game.sum}</p>`; }
+  return `<i class="gl s1"></i><i class="gl s2"></i><i class="gl s3"></i><b class="gw g1">Game</b><b class="gw g2">Assets</b><span class="gcs">Case Study</span><p class="gsum">${PROJ.game.sum}</p>`; }
 function gameHTML(){
-  return `<div class="wbook gcover" data-p="game" data-s="-1" style="--r:1.5deg;left:905px;top:440px;width:255px;height:520px">${coverHTML()}</div>
-    <div class="wcard" data-p="game" style="--r:-4deg;left:650px;top:486px;width:300px;height:336px">
+  return `<div class="wbook gcover" data-p="game" data-s="-1" style="--r:-.5deg;left:905px;top:430px;width:255px;height:510px">${coverHTML()}</div>
+    <div class="wcard" data-p="game" style="--r:-5.5deg;left:712px;top:492px;width:405px;height:438px">
       <div class="wshot"><div class="w3d still"><img src="${MEDIA}jinjin-tian-game-assets-still.webp" alt="Burger stall world for our Unity game, rendered in Blender"></div></div>
       <span class="wcap">03 &nbsp;/&nbsp; Game Assets</span></div>
-    <span class="wtape" style="left:700px;top:462px">${TAPE3.replace(/t3clip/g,"t3clipg")}</span>`; }
+    <span class="wtape" style="left:822px;top:470px">${TAPE3.replace(/t3clip/g,"t3clipg")}</span>`; }
 PROJ.watch.html=watchHTML; PROJ.game.html=gameHTML;
 let W3=null;
 async function watch3D(host){
