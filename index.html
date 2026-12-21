@@ -562,6 +562,14 @@ html:has(.camp){overflow-x:clip}
 .wleaf .face.rev{transform:rotateY(180deg)}
 .wleaf .wshade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(40,30,20,.35),rgba(40,30,20,0) 60%);opacity:0}
 .wleaf.back .wshade{background:linear-gradient(270deg,rgba(40,30,20,.35),rgba(40,30,20,0) 60%)}
+.wbook.gcover{display:block;background:#E6E1D4;background-image:var(--xf);background-size:80px 80px;border-radius:2px;cursor:zoom-in;text-transform:none;
+  box-shadow:inset 0 0 0 1px rgba(120,100,80,.08);filter:drop-shadow(0 1px 1px rgba(60,40,30,.12)) drop-shadow(0 14px 20px rgba(60,40,30,.26))}
+.gcover .gline,.bzbook .gline{position:absolute;left:52.5%;top:5%;bottom:5%;width:1px;background:#984536}
+.gcover .gw,.bzbook .gw{position:absolute;font:400 25px/1 var(--plex);letter-spacing:.02em;font-variant-caps:small-caps;text-transform:none;color:#984536;background:#E6E1D4;padding:2px 0}
+.gcover .g1,.bzbook .g1{right:calc(47.5% + 8px);top:24%}
+.gcover .g2,.bzbook .g2{left:calc(52.5% - 6px);top:35%;padding-left:6px}
+.gcover .gcs,.bzbook .gcs{position:absolute;left:calc(52.5% + 7px);top:calc(35% + 34px);font:400 8.5px/1 var(--plex);letter-spacing:.12em;text-transform:uppercase;color:#4E4442}
+.gcover .gsum,.bzbook .gsum{position:absolute;right:calc(47.5% + 7px);top:calc(35% + 30px);width:86px;margin:0;text-align:right;font:400 8.5px/1.45 var(--plex);color:#3E3936}
 .tcrease{position:absolute;height:3px;pointer-events:none;background:linear-gradient(rgba(70,62,30,.16),rgba(70,62,30,.16) 1px,rgba(255,252,235,.35) 1px,rgba(255,252,235,.35) 2px,transparent 2px);box-shadow:0 -6px 10px -6px rgba(60,50,20,.12),0 6px 10px -6px rgba(255,255,240,.18)}
 .tnote b{display:block;margin:0 0 18px;font:600 10.5px/1.3 var(--plex);letter-spacing:.04em;color:#984536}
 .xuan .tlab{position:absolute;font:400 10px/1 var(--plex);letter-spacing:.04em;color:#984536;text-transform:none}
@@ -1464,7 +1472,7 @@ const XUAN=(()=>{try{
 const T3=[
   {t:"Yin-Yang Fish",h:"projects/yin-yang-dynamic-poster-case-study/",d:"Two fish that circle like yin and yang, animated with Geometry Nodes in Blender for a poster about critical thinking."},
   {t:"Focus Watch",w:"watch",h:"projects/focus-watch-case-study/",d:"A smartwatch concept that helps you stay focused. Sapphire glass, a metal case and a leather strap, lit so each material reads clearly."},
-  {t:"Game Assets",h:"projects/game-assets-case-study/",d:"The burger stall world and its customers for our team's Unity game: a little girl, a regular, a picky diner and the cheerful chef."},
+  {t:"Game Assets",w:"game",h:"projects/game-assets-case-study/",d:"The burger stall world and its customers for our team's Unity game: a little girl, a regular, a picky diner and the cheerful chef."},
   {t:"More Models",h:"",d:"Low-poly animals, a small farmhouse and a classical Chinese table, made as modelling and texturing studies."}];
 const TAPE3=`<svg width="97" height="55" viewBox="0 0 88 50" fill="none" aria-hidden="true"><g clip-path="url(#t3clip)"><path d="M0 25.3455L76.2714 1.20693L80.6403 5.0687L79.2888 10.7409L83.6576 14.6026L82.3061 20.2748L86.6749 24.1366L9.45008 48.5768L9.54647 42.253L5.47937 39.3446L6.83089 33.6725L2.16032 28.8573L0 25.3455Z" fill="#BC9962" fill-opacity="0.46"/><path d="M4.41699 26.0454L74.9681 3.71727M11.405 44.8115L81.0027 22.7851" stroke="#F2D8A8" stroke-opacity="0.52"/></g><defs><clipPath id="t3clip"><rect width="84" height="25" fill="white" transform="translate(0 25.3455) rotate(-17.5616)"/></clipPath></defs></svg>`;
 function tFill(by,H){
@@ -1511,20 +1519,38 @@ function quarters(n){ /* a striped circle, filled one quarter per section: botto
     return `<path d="M${ox} ${oy} L${ox} ${oy+sy*1} A1 1 0 0 ${sx*sy>0?0:1} ${ox+sx*1} ${oy} Z"/>`; };
   return `<svg class="wq" viewBox="-1.1 -1.1 2.2 2.2" aria-hidden="true"><defs><pattern id="${id}" width="2.2" height=".13" patternUnits="userSpaceOnUse" y="-1.1"><rect width="2.2" height=".075" fill="#984536"/></pattern></defs>
     <g fill="url(#${id})">${[0,1,2,3].slice(0,n).map(path).join("")}</g></svg>`; }
+const GAME_NOTES=[
+  ["The brief","A Unity game made by our team: a lone burger-stall owner serves a growing line of customers, and every rush gets harder."],
+  ["The world","I built a warm, cozy street-food scene with simple, friendly shapes, so the stall feels lively and welcoming from the first glance."],
+  ["The characters","Every customer has a personality: an excited little girl, a calm regular and a picky diner. The player is a cheerful chef who loves to cook."],
+  ["Team pipeline","To import cleanly into Unity, every asset shipped as a Blender file with its own texture folder, so no materials went missing across the team."]];
+const PROJ={
+  watch:{notes:WATCH_NOTES,sum:"A smartwatch concept that reads focus through the skin.",book:-3,card:5,poster:{t:"Focus Watch",s:"Wear your focus.",k:"Sapphire · Steel · Leather"}},
+  game:{notes:GAME_NOTES,sum:"Environment and characters for our team's Unity game.",book:1.5,card:-4}};
 const WATCH_SPREADS=[0,1];
-function spreadHTML(k){
-  const pg=(i)=>{ const [h,p]=WATCH_NOTES[i]; return `<div class="wsec">${quarters(i+1)}<b>${h}</b><p>${p}</p></div><span class="wpn">${i+1}</span>`; };
+function spreadHTML(k,p){
+  const P=PROJ[p||"watch"];
+  const pg=(i)=>{ const [h,p]=P.notes[i]; return `<div class="wsec">${quarters(i+1)}<b>${h}</b><p>${p}</p></div><span class="wpn">${i+1}</span>`; };
   return k===0
-    ? `<div class="wpage l"><b class="wcs">Case Study</b>${pg(0)}</div><div class="wpage r">${pg(1)}</div><p class="wsum">A smartwatch concept that reads focus through the skin.</p><i class="wgutter"></i>`
+    ? `<div class="wpage l"><b class="wcs">Case Study</b>${pg(0)}</div><div class="wpage r">${pg(1)}</div><p class="wsum">${P.sum}</p><i class="wgutter"></i>`
     : `<div class="wpage l">${pg(2)}</div><div class="wpage r"><span class="wcs2">Case Study</span>${pg(3)}</div><i class="wgutter"></i>`;
 }
 function watchHTML(){
-  return `<div class="wbook" data-s="0" style="--r:-3deg;left:639px;top:470px;width:580px;height:404px">${spreadHTML(0)}</div>
-    <div class="wcard" style="--r:5deg;left:664px;top:478px;width:262px;height:362px">
+  return `<div class="wbook" data-p="watch" data-s="0" style="--r:-3deg;left:639px;top:470px;width:580px;height:404px">${spreadHTML(0)}</div>
+    <div class="wcard" data-p="watch" style="--r:5deg;left:664px;top:478px;width:262px;height:362px">
       <div class="wshot"><div class="w3d still"><img src="${MEDIA}jinjin-tian-focus-watch-still.webp" alt="Focus Watch, rendered in Blender Cycles"></div><div class="wst"><b>Focus Watch</b><span>Wear your focus.</span></div><div class="wsb"><span>Sapphire · Steel · Leather</span><b>Focus Watch</b></div></div>
       <span class="wcap">02 &nbsp;/&nbsp; Focus Watch</span></div>
     <span class="wtape" style="left:640px;top:470px">${TAPE3.replace(/t3clip/g,"t3clipw")}</span>`;
 }
+function coverHTML(){
+  return `<i class="gline"></i><b class="gw g1">Game</b><b class="gw g2">Assets</b><span class="gcs">Case Study</span><p class="gsum">${PROJ.game.sum}</p>`; }
+function gameHTML(){
+  return `<div class="wbook gcover" data-p="game" data-s="-1" style="--r:1.5deg;left:905px;top:440px;width:255px;height:520px">${coverHTML()}</div>
+    <div class="wcard" data-p="game" style="--r:-4deg;left:650px;top:486px;width:300px;height:336px">
+      <div class="wshot"><div class="w3d still"><img src="${MEDIA}jinjin-tian-game-assets-still.webp" alt="Burger stall world for our Unity game, rendered in Blender"></div></div>
+      <span class="wcap">03 &nbsp;/&nbsp; Game Assets</span></div>
+    <span class="wtape" style="left:700px;top:462px">${TAPE3.replace(/t3clip/g,"t3clipg")}</span>`; }
+PROJ.watch.html=watchHTML; PROJ.game.html=gameHTML;
 let W3=null;
 async function watch3D(host){
   const base=new URL("lib/three/",document.baseURI).href;
@@ -1580,14 +1606,15 @@ async function watch3D(host){
   const fit=el=>{ const w=el.clientWidth, h=el.clientHeight; r.setSize(w,h); cam.aspect=w/h; cam.updateProjectionMatrix(); };
   return {stop(){alive=false;}, canvas:r.domElement, ctl, cam, R, fit};
 }
-function watchIn(act){
+function watchIn(act,key){
+  key=key||"watch"; const P=PROJ[key];
   const f=act.querySelector(".tfill"); if(!f||f.querySelector(".wov:not([data-going])")) return;
-  const w=document.createElement("div"); w.className="wov"; w.innerHTML=watchHTML(); f.appendChild(w);
+  const w=document.createElement("div"); w.className="wov"; w.dataset.p=key; w.innerHTML=P.html(); f.appendChild(w);
   const bk=w.querySelector(".wbook"), cd=w.querySelector(".wcard"), tp=w.querySelector(".wtape");
   const ease="cubic-bezier(.22,.7,.3,1)";
   const put=(el,r,d)=>el.animate([{opacity:0,transform:`translate(30px,-44px) rotate(${r+4}deg) scale(1.035)`,filter:"drop-shadow(0 26px 22px rgba(50,35,25,.16))"},{opacity:1,transform:`rotate(${r}deg)`,filter:"none"}],{duration:760,delay:d,easing:ease,fill:"both"});
-  SFX.lift(); put(bk,-3,0);
-  setTimeout(()=>w.isConnected&&SFX.lift(),900); put(cd,5,900);
+  SFX.lift(); put(bk,P.book,0);
+  setTimeout(()=>w.isConnected&&SFX.lift(),900); put(cd,P.card,900);
   tp.animate([{opacity:1,clipPath:"inset(0 100% 0 0)"},{opacity:1,clipPath:"inset(0 0 0 0)"}],{duration:380,delay:1600,easing:"cubic-bezier(.3,.6,.3,1)",fill:"both"});
   const host=w.querySelector(".w3d");
   if(!host.classList.contains("still")) setTimeout(()=>{ if(w.isConnected) watch3D(host).then(v=>W3=v).catch(e=>{host.classList.add("fail"); console.warn("3D",e);}); },700);
@@ -1596,13 +1623,15 @@ async function watchOut(act){
   const w=act.querySelector(".tfill .wov:not([data-going])"); if(!w) return; w.dataset.going=1; SFX.fclose();
   const off=(el,r,d)=>el.animate([{opacity:1,transform:`rotate(${r}deg)`},{opacity:0,transform:`translate(30px,-46px) rotate(${r+5}deg) scale(1.03)`}],{duration:460,delay:d,easing:"cubic-bezier(.5,0,.75,.4)",fill:"forwards"});
   w.querySelector(".wtape").animate([{opacity:1},{opacity:0}],{duration:200,fill:"forwards"});
-  off(w.querySelector(".wcard"),5,80); const a=off(w.querySelector(".wbook"),-3,380);
+  const P=PROJ[w.dataset.p||"watch"];
+  off(w.querySelector(".wcard"),P.card,80); const a=off(w.querySelector(".wbook"),P.book,380);
   await a.finished; W3&&W3.stop(); W3=null; w.remove();
 }
 document.addEventListener("click",e=>{
   const b=e.target.closest(".topen");
   const act=e.target.closest(".act,.mact");
-  if(b){ e.stopPropagation(); SFX.click(); const open=act&&act.querySelector(".tfill .wov:not([data-going])"); open?watchOut(act):watchIn(act); return; }
+  if(b){ e.stopPropagation(); SFX.click(); const key=b.dataset.w, open=act&&act.querySelector(".tfill .wov:not([data-going])");
+    if(open){ const same=open.dataset.p===key; watchOut(act).then(()=>{ if(!same) watchIn(act,key); }); } else watchIn(act,key); return; }
   if(!act||WZ||BZ) return; const ov=act.querySelector(".tfill .wov:not([data-going])"); if(!ov) return;
   if(!e.target.closest(".wbook,.wcard")){ e.stopPropagation(); watchOut(act); }
 },true);
@@ -1618,11 +1647,12 @@ let WZ=null;
 function watchZoomIn(card){
   if(WZ) return; SFX.lift(); const still=card.querySelector(".w3d.still img");
   const from=card.getBoundingClientRect(), vh=innerHeight, vw=innerWidth;
-  const H=Math.min(vh*.84,860), Wd=Math.round(H*262/362);
+  const H=Math.min(vh*.84,860), Wd=Math.round(H*card.offsetWidth/card.offsetHeight), rC=parseFloat(card.style.getPropertyValue("--r"))||5;
   const z=document.createElement("div"); z.className="wzoom";
-  z.innerHTML=`<div class="wzcard" style="width:${Wd}px;height:${H}px"><div class="wzshot"></div><div class="wzt"><b>Focus Watch</b><span>Wear your focus.</span></div>
-    <div class="wzb"><span>Sapphire · Steel · Leather</span><b>Focus Watch</b></div>
-    <span class="wzcap">02 &nbsp;/&nbsp; Focus Watch</span></div>`;
+  const PP=PROJ[card.dataset.p||"watch"], po=PP.poster;
+  z.innerHTML=`<div class="wzcard" style="width:${Wd}px;height:${H}px"><div class="wzshot"></div>${po?`<div class="wzt"><b>${po.t}</b><span>${po.s}</span></div>
+    <div class="wzb"><span>${po.k}</span><b>${po.t}</b></div>`:""}
+    <span class="wzcap">${card.querySelector(".wcap").innerHTML}</span></div>`;
   document.body.appendChild(z);
   const big=z.querySelector(".wzcard"), shot=z.querySelector(".wzshot");
   const home=still?null:W3.canvas.parentElement;
@@ -1630,15 +1660,15 @@ function watchZoomIn(card){
   else { shot.appendChild(W3.canvas); W3.fit(shot); W3.ctl.enableZoom=true; W3.ctl.minDistance=W3.R*.45; W3.ctl.maxDistance=W3.R*2.4; }
   const to=big.getBoundingClientRect(), sc=from.width/to.width;
   card.style.visibility="hidden";
-  big.animate([{transform:`translate(${from.left+from.width/2-(to.left+to.width/2)}px,${from.top+from.height/2-(to.top+to.height/2)}px) scale(${sc}) rotate(5deg)`},{transform:"rotate(1.5deg)"}],{duration:560,easing:"cubic-bezier(.22,.7,.3,1)",fill:"both"});
+  big.animate([{transform:`translate(${from.left+from.width/2-(to.left+to.width/2)}px,${from.top+from.height/2-(to.top+to.height/2)}px) scale(${sc}) rotate(${rC}deg)`},{transform:"rotate(1.5deg)"}],{duration:560,easing:"cubic-bezier(.22,.7,.3,1)",fill:"both"});
   z.animate([{background:"rgba(40,33,28,0)"},{background:"rgba(40,33,28,.42)"}],{duration:420,fill:"both"});
   z.addEventListener("click",e=>{ if(!e.target.closest(".wzcard")) watchZoomOut(); });
   WZ={z,big,card,home};
 }
 function watchZoomOut(){
   if(!WZ) return; const {z,big,card,home}=WZ; WZ=null; SFX.fclose();
-  const from=card.getBoundingClientRect(), to=big.getBoundingClientRect(), sc=from.width/to.width;
-  const a=big.animate([{transform:"rotate(1.5deg)"},{transform:`translate(${from.left+from.width/2-(to.left+to.width/2)}px,${from.top+from.height/2-(to.top+to.height/2)}px) scale(${sc}) rotate(5deg)`}],{duration:480,easing:"cubic-bezier(.4,0,.3,1)",fill:"both"});
+  const from=card.getBoundingClientRect(), to=big.getBoundingClientRect(), sc=from.width/to.width, rC=parseFloat(card.style.getPropertyValue("--r"))||5;
+  const a=big.animate([{transform:"rotate(1.5deg)"},{transform:`translate(${from.left+from.width/2-(to.left+to.width/2)}px,${from.top+from.height/2-(to.top+to.height/2)}px) scale(${sc}) rotate(${rC}deg)`}],{duration:480,easing:"cubic-bezier(.4,0,.3,1)",fill:"both"});
   z.animate([{background:"rgba(40,33,28,.42)"},{background:"rgba(40,33,28,0)"}],{duration:420,fill:"both"});
   a.finished.then(()=>{ if(W3&&home){ home.appendChild(W3.canvas); W3.fit(home); W3.ctl.enableZoom=false; W3.cam.position.setLength(W3.R*1.2); } card.style.visibility=""; z.remove(); });
 }
@@ -1650,14 +1680,29 @@ function bookZoomIn(book){
   const from=book.getBoundingClientRect(), bw=book.offsetWidth, bh=book.offsetHeight;
   const sc=Math.min(innerWidth*.9/bw, innerHeight*.86/bh, 2.2);
   const z=document.createElement("div"); z.className="wzoom bz";
-  const copy=book.cloneNode(true); copy.classList.add("bzbook"); copy.innerHTML=spreadHTML(+book.dataset.s||0); copy.style.cssText=`position:relative;left:auto;top:auto;width:${bw}px;height:${bh}px;transform:none`;
+  const pkey=book.dataset.p||"watch", isCover=book.dataset.s==="-1";
+  const copy=book.cloneNode(true); copy.classList.add("bzbook"); copy.innerHTML=isCover?coverHTML():spreadHTML(+book.dataset.s||0,pkey); copy.style.cssText=`position:relative;left:auto;top:auto;width:${bw}px;height:${bh}px;transform:none`;
   const holder=document.createElement("div"); holder.className="bzhold"; holder.style.cssText=`width:${bw*sc}px;height:${bh*sc}px`;
   copy.style.transformOrigin="0 0"; copy.style.transform=`scale(${sc})`; holder.appendChild(copy); z.appendChild(holder); document.body.appendChild(z);
   const to=holder.getBoundingClientRect(), k=from.width/to.width;
   book.style.visibility="hidden";
-  holder.animate([{transform:`translate(${from.left+from.width/2-(to.left+to.width/2)}px,${from.top+from.height/2-(to.top+to.height/2)}px) scale(${k}) rotate(-3deg)`},{transform:"rotate(-1deg)"}],{duration:560,easing:"cubic-bezier(.22,.7,.3,1)",fill:"both"});
+  const r0=PROJ[pkey].book;
+  holder.animate([{transform:`translate(${from.left+from.width/2-(to.left+to.width/2)}px,${from.top+from.height/2-(to.top+to.height/2)}px) scale(${k}) rotate(${r0}deg)`},{transform:"rotate(-1deg)"}],{duration:560,easing:"cubic-bezier(.22,.7,.3,1)",fill:"both"});
   z.animate([{background:"rgba(40,33,28,0)"},{background:"rgba(40,33,28,.42)"}],{duration:420,fill:"both"});
+  let scNow=sc;
   z.addEventListener("click",e=>{
+    if(copy.dataset.s==="-1"){ /* the cover swings open onto the first spread */
+      if(!e.target.closest(".bzbook")){ bookZoomOut(); return; }
+      SFX.flip&&SFX.flip();
+      copy.style.transformOrigin="0 50%";
+      copy.animate([{transform:`scale(${scNow}) rotateY(0deg)`,opacity:1},{transform:`scale(${scNow}) rotateY(-80deg)`,opacity:0}],{duration:420,easing:"cubic-bezier(.5,0,.6,1)",fill:"forwards"}).finished.then(()=>{
+        const W2=580,H2=404, sc2=Math.min(innerWidth*.9/W2, innerHeight*.86/H2, 2.2); scNow=sc2;
+        copy.getAnimations().forEach(a=>a.cancel());
+        copy.dataset.s="0"; copy.classList.remove("gcover"); copy.style.width=W2+"px"; copy.style.height=H2+"px"; copy.style.transformOrigin="0 0"; copy.style.transform=`scale(${sc2})`;
+        copy.innerHTML=spreadHTML(0,pkey); holder.style.width=W2*sc2+"px"; holder.style.height=H2*sc2+"px";
+        holder.animate([{opacity:0,transform:"rotate(-1deg) scale(.97)"},{opacity:1,transform:"rotate(-1deg)"}],{duration:320,fill:"both"});
+      });
+      return; }
     const pg=e.target.closest(".bzbook .wpage"); if(!pg){ bookZoomOut(); return; }
     const cur=+copy.dataset.s, nx=pg.classList.contains("r")?cur+1:cur-1;
     if(nx<0||nx>=WATCH_SPREADS.length){ if(nx>=WATCH_SPREADS.length) bookZoomOut(); return; }
@@ -1667,8 +1712,8 @@ function bookZoomIn(book){
 }
 function bookZoomOut(){
   if(!BZ) return; const {z,holder,book}=BZ; BZ=null; SFX.fclose();
-  const from=book.getBoundingClientRect(), to=holder.getBoundingClientRect(), k=from.width/to.width;
-  const a=holder.animate([{transform:"rotate(-1deg)"},{transform:`translate(${from.left+from.width/2-(to.left+to.width/2)}px,${from.top+from.height/2-(to.top+to.height/2)}px) scale(${k}) rotate(-3deg)`}],{duration:480,easing:"cubic-bezier(.4,0,.3,1)",fill:"both"});
+  const from=book.getBoundingClientRect(), to=holder.getBoundingClientRect(), k=Math.min(from.width/to.width,from.height/to.height), r0=PROJ[book.dataset.p||"watch"].book;
+  const a=holder.animate([{transform:"rotate(-1deg)"},{transform:`translate(${from.left+from.width/2-(to.left+to.width/2)}px,${from.top+from.height/2-(to.top+to.height/2)}px) scale(${k}) rotate(${r0}deg)`,opacity:.4}],{duration:480,easing:"cubic-bezier(.4,0,.3,1)",fill:"both"});
   z.animate([{background:"rgba(40,33,28,.42)"},{background:"rgba(40,33,28,0)"}],{duration:420,fill:"both"});
   a.finished.then(()=>{ book.style.visibility=""; z.remove(); });
 }
@@ -1678,7 +1723,7 @@ addEventListener("keydown",e=>{ if(e.key==="Escape"&&BZ){ e.stopImmediatePropaga
 let FLIPPING=false;
 function flipTo(book,nx,dir){
   if(FLIPPING) return; FLIPPING=true;
-  const tmp=document.createElement("div"); tmp.innerHTML=spreadHTML(nx);
+  const tmp=document.createElement("div"); tmp.innerHTML=spreadHTML(nx,book.dataset.p);
   const nL=tmp.querySelector(".wpage.l"), nR=tmp.querySelector(".wpage.r");
   const cL=book.querySelector(".wpage.l"), cR=book.querySelector(".wpage.r"), sum=book.querySelector(".wsum");
   const W=book.offsetWidth/2, H=book.offsetHeight;
@@ -1693,7 +1738,7 @@ function flipTo(book,nx,dir){
   if(sum) sum.animate([{opacity:1},{opacity:0}],{duration:160,fill:"forwards"});
   const turn=leaf.animate([{transform:"rotateY(0deg)"},{transform:`rotateY(${dir>0?-180:180}deg)`}],{duration:780,easing:"cubic-bezier(.45,.05,.3,1)",fill:"forwards"});
   shade.animate([{opacity:0},{opacity:.55,offset:.5},{opacity:0}],{duration:780,fill:"forwards"});
-  turn.finished.then(()=>{ book.dataset.s=nx; book.innerHTML=spreadHTML(nx); FLIPPING=false; });
+  turn.finished.then(()=>{ book.dataset.s=nx; book.innerHTML=spreadHTML(nx,book.dataset.p); FLIPPING=false; });
 }
 /* Tutorial Poster: clipped on top of the Product Poster page — first the notes sheet, then the poster; tab 01 takes them off again */
 const CLIP_SVG=`<svg width="60" height="61" viewBox="0 0 70 71" fill="none" aria-hidden="true"><path d="M26.6284 15.081L60.5298 46.2556C69.7757 54.7577 59.1771 66.2834 49.9312 57.7813L10.6364 21.6471C-2.4619 9.60239 12.1112 -6.24542 25.2095 5.7993L37.8463 16.2036" stroke-width="3" stroke="#9E7B70" style="filter:drop-shadow(0 4px 2px rgba(0,0,0,.25))"/></svg>`;
