@@ -8,7 +8,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=IBM+Plex+Mono:wght@200;400;500;600;700&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=IBM+Plex+Mono:wght@100;200;400;500;600;700&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600&display=swap">
 <style>
 /* Layout: Jinjin's five stacked folders. Hover pulls a folder up and to the right so its papers peek out; click pulls it out and opens it flat — back half on top, front half below, equal size, papers lying across the fold. Single committed light paper look. */
 :root{
@@ -542,9 +542,11 @@ html:has(.camp){overflow-x:clip}
 .lf .lx:before,.lf .lx:after{content:"";position:absolute;background:#984536;left:50%;top:-4px;bottom:-4px;width:1px;margin-left:-.5px}
 .lf .lx:after{top:50%;bottom:auto;left:-4px;right:-4px;width:auto;height:1px;margin:-.5px 0 0}
 .lf .lnw{position:absolute;width:80px;height:80px;overflow:hidden}
-.lf .ln{position:absolute;bottom:-7px;font:200 72px/1 var(--plex);color:#984536}
-.lf .lh{position:absolute;font:400 10.5px/1 var(--plex);letter-spacing:.06em;color:#984536;white-space:nowrap;padding:0 6px 4px 6px;border-bottom:1px solid #984536}
+.lf .ln{position:absolute;bottom:-7px;font:100 74px/1 var(--plex);color:#984536;transform:scaleX(.72);transform-origin:100% 100%}
+.lf .lh{position:absolute;font:400 10.5px/1 var(--plex);letter-spacing:.06em;color:#984536;white-space:nowrap;padding:0 6px 3px 5px;border-bottom:1px solid #984536}
 .lf .lt{position:absolute;margin:0;font:400 8.5px/1.6 var(--plex);color:#3E3936}
+.lf .lt .lk{display:block;margin:0 0 2px;font:500 7.5px/1.4 var(--plex);letter-spacing:.12em;text-transform:uppercase;color:#984536}
+.lf .lt br+.lk{margin-top:10px}
 .lcards{position:absolute;left:-80px;width:335px;top:0;height:500px;backface-visibility:hidden;-webkit-backface-visibility:hidden;transform:translateZ(2px)}
 .lcards .ltape{position:absolute;width:62px;height:20px;background:rgba(201,178,128,.62);box-shadow:0 1px 1px rgba(60,40,20,.12)}
 .ccard{position:absolute;left:136px;top:34px;width:172px;height:428px;background:#F3EEDD;border-radius:3px;transform-origin:50% 100%;
@@ -1815,21 +1817,21 @@ const CHARS=[["chef","Chef","The player: a cheerful chef who loves to cook."],
   ["regular","The Regular","Calm and patient. Orders the same thing every day."],
   ["diner","Picky Diner","Sends it back unless every layer is just right."]];
 /* a numeral that stops at the rule (the part past the line is erased), then the underlined heading */
-const NUM=(n,x,base,t,bleed,pr)=>`<span class="lnw" style="left:${x-80}px;top:${base-78}px"><span class="ln" style="right:${-bleed}px">${n}</span></span><b class="lh" style="left:${x}px;top:${base-15}px;padding-right:${pr}px">${t}</b>`;
+const NUM=(n,x,base,t,bleed,pr)=>`<span class="lnw" style="left:${x-80}px;top:${base-78}px"><span class="ln" style="right:${-bleed}px">${n}</span></span><b class="lh" style="left:${x}px;top:${base-14}px;padding-right:${pr}px">${t}</b>`;
 function lepoHTML(){
   const card=([k,n,a],d)=>`<div class="ccard" data-d="${d}" style="z-index:${9-d}"><div class="cph"><img src="${MEDIA}jinjin-tian-game-char-${k}.webp" alt="${n}"></div>
     <div class="cbx"><div class="crow n"><i>Name</i><b>${n}</b></div><div class="crow a"><i>About</i><span>${a}</span></div></div></div>`;
   const N=GAME_NOTES;
   const f1=`<i class="ll" style="left:42px;height:482px"></i><i class="lx" style="left:42.5px;top:482px"></i>
-    ${NUM(1,42,101,"The World",21,96)}
-    <p class="lt" style="left:78px;top:196px;width:104px">${N[0][1]} ${N[1][1]}</p>`;
+    ${NUM(1,42,101,"The World",14,96)}
+    <p class="lt" style="left:62px;top:186px;width:84px">A cozy burger-stall street for our team's Unity game. Round, simple shapes and warm colours make it feel lively at first glance.</p>`;
   const f2=`<i class="ll" style="left:45px;height:470px"></i><i class="lx" style="left:45.5px;top:470px"></i>
-    ${NUM(2,45,191,"Character Modeling",7,6)}
-    <p class="lt" style="right:68px;top:258px;width:106px;text-align:right">${N[2][1]} I kept the forms simple and let colour carry the character.</p>`;
+    ${NUM(2,45,191,"Character Modeling",12,6)}
+    <p class="lt" style="right:68px;top:262px;width:84px;text-align:right">Four customers, four moods: an excited girl, a calm regular, a picky diner and a cheerful chef. Simple forms; colour carries the character.</p>`;
   const f3="", cards=`<div class="lcards lpend">${CHARS.map((c,i)=>card(c,i)).join("")}<i class="ltape lpend" style="left:192px;top:24px;transform:rotate(-3deg);z-index:20"></i></div>`;
   const f4=`<i class="ll" style="left:55px;height:482px"></i><i class="lx" style="left:55.5px;top:482px"></i>
-    <p class="lt" style="left:64px;top:140px;width:150px">Teammates kept losing materials when they imported my models into Unity. ${N[3][1].replace("To import cleanly into Unity, every","So every")}</p>
-    ${NUM(3,55,303,"Challenges &amp; Solutions",12,6)}
+    <p class="lt" style="left:64px;top:96px;width:96px"><b class="lk">Challenge</b>Textures went missing in teammates' Unity imports.<br><b class="lk">Solution</b>Each model ships with its own texture folder, so every import just works.</p>
+    ${NUM(3,55,303,"Challenges &amp; Solutions",14,6)}
     <div class="dcard lpend"><video muted loop playsinline preload="none" poster="${MEDIA}jinjin-tian-game-demo-poster.webp" src="${MEDIA}jinjin-tian-game-demo.mp4"></video>
       <div class="cbx"><span>Name</span><span>Final Demo</span></div></div><i class="ltape lpend" style="left:90px;top:308px;transform:rotate(4deg)"></i>`;
   const P=(c,front,back,kids="")=>`<div class="lp ${c}"><div class="lf">${front}<i class="lsh"></i></div><div class="lb">${back}<i class="lsh"></i></div>${kids}</div>`;
