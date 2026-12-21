@@ -541,22 +541,28 @@ html:has(.camp){overflow-x:clip}
 .lf .lx{position:absolute;width:13px;height:13px;margin:-6.5px 0 0 -6.5px;border:1px solid #984536;border-radius:50%}
 .lf .lx:before,.lf .lx:after{content:"";position:absolute;background:#984536;left:50%;top:-4px;bottom:-4px;width:1px;margin-left:-.5px}
 .lf .lx:after{top:50%;bottom:auto;left:-4px;right:-4px;width:auto;height:1px;margin:-.5px 0 0}
-.lf .ln{position:absolute;font:200 54px/1 var(--plex);color:#984536}
-.lf .lh{position:absolute;font:400 10.5px/1 var(--plex);letter-spacing:.06em;color:#984536;white-space:nowrap}
+.lf .lnw{position:absolute;width:60px;height:60px;overflow:hidden}
+.lf .ln{position:absolute;bottom:-10px;font:200 56px/1 var(--plex);color:#984536}
+.lf .lh{position:absolute;font:400 10.5px/1 var(--plex);letter-spacing:.06em;color:#984536;white-space:nowrap;padding:0 6px 4px 6px;border-bottom:1px solid #984536}
 .lf .lt{position:absolute;margin:0;font:400 8.5px/1.6 var(--plex);color:#3E3936}
 .lcards{position:absolute;left:-80px;width:335px;top:0;height:500px;backface-visibility:hidden;-webkit-backface-visibility:hidden;transform:translateZ(2px)}
 .lcards .ltape{position:absolute;width:62px;height:20px;background:rgba(201,178,128,.62);box-shadow:0 1px 1px rgba(60,40,20,.12)}
 .ccard{position:absolute;left:136px;top:34px;width:172px;height:428px;background:#F3EEDD;border-radius:3px;transform-origin:50% 100%;
   box-shadow:0 1px 1.5px rgba(40,25,20,.22),0 10px 16px -8px rgba(40,25,20,.32);transition:transform .45s cubic-bezier(.3,.1,.2,1);cursor:pointer}
-.ccard .cph{position:absolute;left:8px;right:8px;top:8px;height:200px;border-radius:7px;overflow:hidden;background:radial-gradient(120% 90% at 50% 30%,#DAD8D3,#BDBBB6)}
-.ccard .cph img{width:100%;height:100%;object-fit:cover;display:block}
-.ccard .cbx{position:absolute;left:8px;right:8px;top:220px;bottom:10px;border:1px solid #6B5F58;outline:1px solid #6B5F58;outline-offset:2px}
+.ccard .cph{position:absolute;left:8px;right:8px;top:8px;height:230px;border-radius:7px;overflow:hidden;background:radial-gradient(120% 90% at 50% 30%,#DAD8D3,#BDBBB6)}
+.ccard .cph img{width:100%;height:100%;object-fit:contain;display:block;transform-origin:50% 92%}
+.ccard .cbx{position:absolute;left:8px;right:8px;top:252px;bottom:10px;border:1px solid #6B5F58;outline:1px solid #6B5F58;outline-offset:2px}
 .ccard .crow{position:absolute;left:0;right:0;display:flex;gap:12px;padding:0 9px;font:400 7.5px/1.55 var(--plex);letter-spacing:.08em;color:#3E3936}
 .ccard .crow i{font-style:normal;text-transform:uppercase;flex:0 0 32px}
 .ccard .crow b{font-weight:400;text-transform:uppercase;letter-spacing:.14em}
 .ccard .crow.n{top:0;height:28px;align-items:center;border-bottom:1px solid #6B5F58}
 .ccard .crow.a{top:38px}
 .ccard .crow.a span{letter-spacing:.02em}
+.cspread{position:fixed;inset:0;z-index:10000;cursor:zoom-out}
+.cspread .ccard{position:fixed;left:0;top:0;margin:0;transition:none;cursor:zoom-out;box-shadow:0 2px 3px rgba(40,25,20,.25),0 30px 40px -18px rgba(30,20,15,.5)}
+.cspread.live .cph img{animation:cidle 3.4s ease-in-out infinite}
+.cspread.live .ccard:nth-child(2) .cph img{animation-delay:-.9s}.cspread.live .ccard:nth-child(3) .cph img{animation-delay:-1.8s}.cspread.live .ccard:nth-child(4) .cph img{animation-delay:-2.6s}
+@keyframes cidle{0%,100%{transform:rotate(-1.6deg) translateY(0) scaleY(1)}50%{transform:rotate(1.6deg) translateY(-4px) scaleY(1.012)}}
 .lf .ltape{position:absolute;width:62px;height:20px;background:rgba(201,178,128,.62);box-shadow:0 1px 1px rgba(60,40,20,.12)}
 .dcard{position:absolute;left:24px;top:318px;width:208px;height:166px;background:#F3EEDD;border-radius:3px;transform:rotate(1.6deg);box-shadow:0 1px 1.5px rgba(40,25,20,.22),0 10px 16px -8px rgba(40,25,20,.32)}
 .dcard video{position:absolute;left:7px;top:7px;width:194px;height:109px;object-fit:cover;border-radius:3px;background:#BDBBB6;display:block}
@@ -1780,20 +1786,22 @@ const CHARS=[["chef","Chef","The player: a cheerful chef who loves to cook."],
   ["girl","Little Girl","Excited and in a hurry for her first burger."],
   ["regular","The Regular","Calm and patient. Orders the same thing every day."],
   ["diner","Picky Diner","Sends it back unless every layer is just right."]];
+/* a numeral that stops at the rule (the part past the line is erased), then the underlined heading */
+const NUM=(n,x,base,t,bleed,pr)=>`<span class="lnw" style="left:${x-60}px;top:${base-60}px"><span class="ln" style="right:${-bleed}px">${n}</span></span><b class="lh" style="left:${x}px;top:${base-15}px;padding-right:${pr}px">${t}</b>`;
 function lepoHTML(){
   const card=([k,n,a],d)=>`<div class="ccard" data-d="${d}" style="z-index:${9-d}"><div class="cph"><img src="${MEDIA}jinjin-tian-game-char-${k}.webp" alt="${n}"></div>
     <div class="cbx"><div class="crow n"><i>Name</i><b>${n}</b></div><div class="crow a"><i>About</i><span>${a}</span></div></div></div>`;
   const N=GAME_NOTES;
   const f1=`<i class="ll" style="left:42px;height:482px"></i><i class="lx" style="left:42.5px;top:482px"></i>
-    <span class="ln" style="left:24px;top:46px">1</span><b class="lh" style="left:58px;top:88px">The World</b>
+    ${NUM(1,42,101,"The World",15,96)}
     <p class="lt" style="left:78px;top:196px;width:104px">${N[0][1]} ${N[1][1]}</p>`;
   const f2=`<i class="ll" style="left:45px;height:470px"></i><i class="lx" style="left:45.5px;top:470px"></i>
-    <span class="ln" style="left:22px;top:138px">2</span><b class="lh" style="left:60px;top:180px">Character Modeling</b>
+    ${NUM(2,45,191,"Character Modeling",4,6)}
     <p class="lt" style="right:68px;top:258px;width:106px;text-align:right">${N[2][1]} I kept the forms simple and let colour carry the character.</p>`;
   const f3="", cards=`<div class="lcards">${CHARS.map((c,i)=>card(c,i)).join("")}<i class="ltape" style="left:192px;top:24px;transform:rotate(-3deg);z-index:20"></i></div>`;
-  const f4=`<i class="ll" style="left:55px;height:244px"></i>
-    <p class="lt" style="left:64px;top:128px;width:150px">Teammates kept losing materials when they imported my models into Unity. ${N[3][1].replace("To import cleanly into Unity, every","So every")}</p>
-    <span class="ln" style="left:36px;top:246px">3</span><b class="lh" style="left:70px;top:288px">Challenges &amp; Solutions</b>
+  const f4=`<i class="ll" style="left:55px;height:303px"></i>
+    <p class="lt" style="left:64px;top:140px;width:150px">Teammates kept losing materials when they imported my models into Unity. ${N[3][1].replace("To import cleanly into Unity, every","So every")}</p>
+    ${NUM(3,55,303,"Challenges &amp; Solutions",9,6)}
     <div class="dcard"><video muted loop playsinline preload="none" poster="${MEDIA}jinjin-tian-game-demo-poster.webp" src="${MEDIA}jinjin-tian-game-demo.mp4"></video>
       <div class="cbx"><span>Name</span><span>Final Demo</span></div></div><i class="ltape" style="left:90px;top:308px;transform:rotate(4deg)"></i>`;
   const P=(c,front,back,kids="")=>`<div class="lp ${c}"><div class="lf">${front}<i class="lsh"></i></div><div class="lb">${back}<i class="lsh"></i></div>${kids}</div>`;
@@ -1811,6 +1819,33 @@ function cycleCards(st){
   setTimeout(()=>{ cs.forEach(c=>c.dataset.d=(+c.dataset.d+cs.length-1)%cs.length); top.style.transition=""; fanCards(st,true);
     setTimeout(()=>delete st.dataset.busy,460); },270);
 }
+
+/* a click on the fan lays all four cards out in front; another click gathers them back */
+let CS=null;
+function spreadCards(st){
+  if(CS||st.dataset.busy) return; SFX.lift&&SFX.lift();
+  const cs=[...st.querySelectorAll(".ccard")].sort((a,b)=>CHARS.findIndex(c=>a.querySelector("img").src.includes(c[0]))-CHARS.findIndex(c=>b.querySelector("img").src.includes(c[0])));
+  const CW=172,CH=428,gap=34,n=cs.length, s=Math.min(innerHeight*.8/CH,(innerWidth*.92-(n-1)*gap)/(n*CW)), rot=[-2.2,1.4,-1,2];
+  const ov=document.createElement("div"); ov.className="cspread"; document.body.appendChild(ov);
+  const x0=innerWidth/2-((n*CW*s+(n-1)*gap)/2);
+  const items=cs.map((c,i)=>{ const r=c.getBoundingClientRect(), k=c.cloneNode(true);
+    const tx=x0+i*(CW*s+gap)+CW*s/2-CW/2, ty=innerHeight/2-CH/2;
+    k.style.cssText=`z-index:${10+i};transform-origin:50% 50%`; ov.appendChild(k);
+    const fx=r.left+r.width/2-CW/2, fy=r.top+r.height/2-CH/2, fs=r.height/CH/1.02, fr=parseFloat((c.style.transform.match(/rotate\(([-\d.]+)/)||[0,0])[1]);
+    const A=`translate(${fx}px,${fy}px) scale(${fs}) rotate(${fr-1}deg)`, B=`translate(${tx}px,${ty}px) scale(${s}) rotate(${rot[i]}deg)`;
+    c.style.visibility="hidden";
+    k.animate([{transform:A},{transform:B}],{duration:620,delay:i*60,easing:"cubic-bezier(.2,.75,.25,1)",fill:"both"});
+    return {c,k,A,B}; });
+  ov.animate([{background:"rgba(40,33,28,0)"},{background:"rgba(40,33,28,.35)"}],{duration:500,fill:"both"});
+  setTimeout(()=>ov.classList.add("live"),700);
+  const close=()=>{ if(!CS) return; CS=null; ov.classList.remove("live"); SFX.fclose&&SFX.fclose();
+    ov.animate([{background:"rgba(40,33,28,.35)"},{background:"rgba(40,33,28,0)"}],{duration:480,fill:"both"});
+    Promise.all(items.map(({k,A,B},i)=>k.animate([{transform:B},{transform:A}],{duration:520,delay:(n-1-i)*50,easing:"cubic-bezier(.45,0,.3,1)",fill:"both"}).finished))
+      .then(()=>{ items.forEach(({c})=>c.style.visibility=""); ov.remove(); }); };
+  ov.addEventListener("click",e=>{ e.stopPropagation(); close(); });
+  CS={close};
+}
+addEventListener("keydown",e=>{ if(e.key==="Escape"&&CS){ e.stopImmediatePropagation(); CS.close(); } },true);
 /* unfold: the cover swings open to the left, then the two folded panels open out to the right */
 function unfoldGame(holder,scNow){
   const PW=255,PH=500,W=4*PW, sc2=Math.min(innerWidth*.88/W, innerHeight*.8/PH, 1.6);
@@ -1832,7 +1867,7 @@ function unfoldGame(holder,scNow){
   setTimeout(()=>SFX.flip&&SFX.flip(),1350);
   const last=swing(p4,F.p4,R.p4,900,1350);
   last.finished.then(()=>{ fanCards(st,true); const v=st.querySelector("video"); v&&v.play().catch(()=>{}); });
-  st.addEventListener("click",e=>{ const c=e.target.closest(".ccard"); if(c){ e.stopPropagation(); cycleCards(st); } else if(e.target.closest(".lp")) e.stopPropagation(); });
+  st.addEventListener("click",e=>{ const c=e.target.closest(".ccard"); if(c){ e.stopPropagation(); spreadCards(st); } else if(e.target.closest(".lp")) e.stopPropagation(); });
   /* folding back up before the cover returns to the desk */
   return ()=>new Promise(res=>{
     const v=st.querySelector("video"); v&&v.pause(); fanCards(st,false);
