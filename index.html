@@ -573,8 +573,9 @@ html:has(.camp){overflow-x:clip}
 .bzhold{box-shadow:0 2px 3px rgba(40,25,20,.2),0 40px 60px -20px rgba(30,20,15,.5);border-radius:3px}
 .wbook{cursor:zoom-in}
 .w3d.still{cursor:zoom-in}
-.w3d.still img{display:block;width:100%;height:100%;object-fit:cover}
-.wzshot .wzimg{display:block;width:100%;height:100%;object-fit:cover}
+.w3d.still img{display:block;width:100%;height:100%;object-fit:cover;-webkit-user-drag:none;user-select:none;touch-action:pan-y}
+.w3d.spin,.wzshot.spin{cursor:grab}.w3d.spin:active,.wzshot.spin:active{cursor:grabbing}
+.wzshot .wzimg{display:block;width:100%;height:100%;object-fit:cover;-webkit-user-drag:none;user-select:none;touch-action:none}
 .wzt,.wzb,.wst,.wsb{position:absolute;z-index:2;pointer-events:none;color:#4E4442;display:flex;flex-direction:column;gap:7px}
 .wzt{left:calc(5.3% + 26px);top:calc(3.9% + 28px)}
 .wzb{right:calc(5.3% + 26px);bottom:calc(15% + 44px);align-items:flex-end;text-align:right}
@@ -1596,6 +1597,26 @@ function gameHTML(){
       <span class="wcap">03 &nbsp;/&nbsp; Game Assets</span></div>
     <span class="wtape" style="left:773px;top:415px">${TAPE3.replace(/t3clip/g,"t3clipg")}</span>`; }
 PROJ.watch.html=watchHTML; PROJ.game.html=gameHTML;
+
+/* turntable: 72 Cycles frames; it turns slowly by itself, and a sideways drag turns it by hand */
+const TURN={watch:{n:72,url:i=>`${MEDIA}watch-turn/w${String(i).padStart(2,"0")}.webp`}};
+const TCACHE={};
+function turnLoad(key){ const T=TURN[key]; if(!T) return null;
+  if(!TCACHE[key]){ let left=T.n; const ims=[]; TCACHE[key]={ims,ready:new Promise(res=>{ for(let i=0;i<T.n;i++){ const im=new Image(); im.decoding="async"; im.onload=im.onerror=()=>{ if(--left===0) res(); }; im.src=T.url(i); ims.push(im); } })}; }
+  return TCACHE[key]; }
+function turnOn(host,img,key,start=0){
+  const T=TURN[key], C=turnLoad(key); if(!T) return null;
+  let f=start, alive=true, auto=true, last=0, hold=0, drag=null;
+  const set=i=>{ f=((Math.round(i)%T.n)+T.n)%T.n; img.src=C.ims[f].src; };
+  C.ready.then(()=>{ if(!alive) return; host.classList.add("spin"); set(f); requestAnimationFrame(loop); });
+  function loop(t){ if(!alive) return; if(auto&&!drag&&t>hold&&t-last>140){ set(f+1); last=t; } requestAnimationFrame(loop); }
+  const down=e=>{ drag={x:e.clientX,f}; auto=false; };
+  const move=e=>{ if(!drag) return; const step=Math.max(4,host.clientWidth/60); set(drag.f-(e.clientX-drag.x)/step); };
+  const up=()=>{ if(!drag) return; drag=null; auto=true; hold=performance.now()+1600; };
+  host.addEventListener("pointerdown",down); addEventListener("pointermove",move); addEventListener("pointerup",up);
+  return {get f(){return f;}, stop(){ alive=false; host.removeEventListener("pointerdown",down); removeEventListener("pointermove",move); removeEventListener("pointerup",up); }};
+}
+let WSPIN=null;
 let W3=null;
 async function watch3D(host){
   const base=new URL("lib/three/",document.baseURI).href;
@@ -1663,6 +1684,7 @@ function watchIn(act,key){
   setTimeout(()=>w.isConnected&&SFX.lift(),900); put(cd,P.card,900);
   tp.animate([{opacity:1,clipPath:"inset(0 100% 0 0)"},{opacity:1,clipPath:"inset(0 0 0 0)"}],{duration:380,delay:1600,easing:"cubic-bezier(.3,.6,.3,1)",fill:"both"});
   const host=w.querySelector(".w3d");
+  if(TURN[key]){ turnLoad(key); setTimeout(()=>{ if(w.isConnected){ WSPIN&&WSPIN.stop(); WSPIN=turnOn(host,host.querySelector("img"),key,0); } },1700); }
   if(!host.classList.contains("still")) setTimeout(()=>{ if(w.isConnected) watch3D(host).then(v=>W3=v).catch(e=>{host.classList.add("fail"); console.warn("3D",e);}); },700);
 }
 async function watchOut(act){
@@ -1671,7 +1693,7 @@ async function watchOut(act){
   w.querySelector(".wtape").animate([{opacity:1},{opacity:0}],{duration:200,fill:"forwards"});
   const P=PROJ[w.dataset.p||"watch"];
   off(w.querySelector(".wcard"),P.card,80); const kr=w.querySelector(".gkraft"); if(kr) off(kr,-2.5,200); const a=off(w.querySelector(".wbook"),P.book,380);
-  await a.finished; W3&&W3.stop(); W3=null; w.remove();
+  await a.finished; W3&&W3.stop(); W3=null; WSPIN&&WSPIN.stop(); WSPIN=null; w.remove();
 }
 document.addEventListener("click",e=>{
   const b=e.target.closest(".topen");
@@ -1702,17 +1724,18 @@ function watchZoomIn(card){
   document.body.appendChild(z);
   const big=z.querySelector(".wzcard"), shot=z.querySelector(".wzshot");
   const home=still?null:W3.canvas.parentElement;
-  if(still){ const im=still.cloneNode(); im.className="wzimg"; shot.appendChild(im); }
+  let zspin=null;
+  if(still){ const im=still.cloneNode(); im.className="wzimg"; im.draggable=false; shot.appendChild(im); const k=card.dataset.p||"watch"; if(TURN[k]) zspin=turnOn(shot,im,k,WSPIN?WSPIN.f:0); }
   else { shot.appendChild(W3.canvas); W3.fit(shot); W3.ctl.enableZoom=true; W3.ctl.minDistance=W3.R*.45; W3.ctl.maxDistance=W3.R*2.4; }
   const to=big.getBoundingClientRect(), sc=from.width/to.width;
   card.style.visibility="hidden";
   big.animate([{transform:`translate(${from.left+from.width/2-(to.left+to.width/2)}px,${from.top+from.height/2-(to.top+to.height/2)}px) scale(${sc}) rotate(${rC}deg)`},{transform:"rotate(1.5deg)"}],{duration:560,easing:"cubic-bezier(.22,.7,.3,1)",fill:"both"});
   z.animate([{background:"rgba(40,33,28,0)"},{background:"rgba(40,33,28,.42)"}],{duration:420,fill:"both"});
   z.addEventListener("click",e=>{ if(!e.target.closest(".wzcard")) watchZoomOut(); });
-  WZ={z,big,card,home};
+  WZ={z,big,card,home,zspin};
 }
 function watchZoomOut(){
-  if(!WZ) return; const {z,big,card,home}=WZ; WZ=null; SFX.fclose();
+  if(!WZ) return; const {z,big,card,home,zspin}=WZ; WZ=null; SFX.fclose(); zspin&&zspin.stop();
   const from=card.getBoundingClientRect(), to=big.getBoundingClientRect(), sc=from.width/to.width, rC=parseFloat(card.style.getPropertyValue("--r"))||5;
   const a=big.animate([{transform:"rotate(1.5deg)"},{transform:`translate(${from.left+from.width/2-(to.left+to.width/2)}px,${from.top+from.height/2-(to.top+to.height/2)}px) scale(${sc}) rotate(${rC}deg)`}],{duration:480,easing:"cubic-bezier(.4,0,.3,1)",fill:"both"});
   z.animate([{background:"rgba(40,33,28,.42)"},{background:"rgba(40,33,28,0)"}],{duration:420,fill:"both"});
