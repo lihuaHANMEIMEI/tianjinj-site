@@ -8,7 +8,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=IBM+Plex+Mono:wght@400;500;600;700&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=IBM+Plex+Mono:wght@200;400;500;600;700&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600&display=swap">
 <style>
 /* Layout: Jinjin's five stacked folders. Hover pulls a folder up and to the right so its papers peek out; click pulls it out and opens it flat — back half on top, front half below, equal size, papers lying across the fold. Single committed light paper look. */
 :root{
@@ -527,6 +527,41 @@ html:has(.camp){overflow-x:clip}
 .wzcap{position:absolute;left:7%;bottom:6.4%;font:500 18px/1 var(--plex);letter-spacing:.22em;text-transform:uppercase;color:#4E4442}
 .wzhint{position:absolute;right:8%;bottom:17.2%;font:400 10px/1 var(--plex);letter-spacing:.14em;text-transform:uppercase;color:rgba(70,60,55,.55)}
 .wzoom.bz{cursor:zoom-out}
+/* Game Assets fold-out: four panels joined at the folds */
+.bzhold.lepo{box-shadow:none;border-radius:0}
+.lstage{position:absolute;left:0;top:0;width:1020px;height:500px;transform-origin:0 0;perspective:2600px;perspective-origin:50% 40%}
+.lp{position:absolute;top:0;width:255px;height:500px;transform-style:preserve-3d}
+.lp.p2{left:255px}.lp.p1{left:-255px;transform-origin:100% 50%}.lp.p3,.lp.p4{left:255px;transform-origin:0 50%}
+.lf,.lb{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#E6E1D4;background-image:var(--xf);background-size:80px 80px;text-transform:none}
+.lb{transform:rotateY(180deg);background-color:#E1DCCE}
+.lf{box-shadow:0 1px 2px rgba(40,25,20,.16),0 34px 50px -26px rgba(30,20,15,.42)}
+.p2>.lf,.p3>.lf,.p4>.lf{background-image:linear-gradient(90deg,rgba(70,55,35,.10),rgba(70,55,35,0) 14px),var(--xf);background-size:auto,80px 80px}
+.lsh{position:absolute;inset:0;background:rgba(45,32,22,.5);opacity:0;pointer-events:none}
+.lf .ll{position:absolute;width:1px;background:#984536;top:0}
+.lf .lx{position:absolute;width:13px;height:13px;margin:-6.5px 0 0 -6.5px;border:1px solid #984536;border-radius:50%}
+.lf .lx:before,.lf .lx:after{content:"";position:absolute;background:#984536;left:50%;top:-4px;bottom:-4px;width:1px;margin-left:-.5px}
+.lf .lx:after{top:50%;bottom:auto;left:-4px;right:-4px;width:auto;height:1px;margin:-.5px 0 0}
+.lf .ln{position:absolute;font:200 54px/1 var(--plex);color:#984536}
+.lf .lh{position:absolute;font:400 10.5px/1 var(--plex);letter-spacing:.06em;color:#984536;white-space:nowrap}
+.lf .lt{position:absolute;margin:0;font:400 8.5px/1.6 var(--plex);color:#3E3936}
+.lcards{position:absolute;left:-80px;width:335px;top:0;height:500px;backface-visibility:hidden;-webkit-backface-visibility:hidden;transform:translateZ(2px)}
+.lcards .ltape{position:absolute;width:62px;height:20px;background:rgba(201,178,128,.62);box-shadow:0 1px 1px rgba(60,40,20,.12)}
+.ccard{position:absolute;left:136px;top:34px;width:172px;height:428px;background:#F3EEDD;border-radius:3px;transform-origin:50% 100%;
+  box-shadow:0 1px 1.5px rgba(40,25,20,.22),0 10px 16px -8px rgba(40,25,20,.32);transition:transform .45s cubic-bezier(.3,.1,.2,1);cursor:pointer}
+.ccard .cph{position:absolute;left:8px;right:8px;top:8px;height:200px;border-radius:7px;overflow:hidden;background:radial-gradient(120% 90% at 50% 30%,#DAD8D3,#BDBBB6)}
+.ccard .cph img{width:100%;height:100%;object-fit:cover;display:block}
+.ccard .cbx{position:absolute;left:8px;right:8px;top:220px;bottom:10px;border:1px solid #6B5F58;outline:1px solid #6B5F58;outline-offset:2px}
+.ccard .crow{position:absolute;left:0;right:0;display:flex;gap:12px;padding:0 9px;font:400 7.5px/1.55 var(--plex);letter-spacing:.08em;color:#3E3936}
+.ccard .crow i{font-style:normal;text-transform:uppercase;flex:0 0 32px}
+.ccard .crow b{font-weight:400;text-transform:uppercase;letter-spacing:.14em}
+.ccard .crow.n{top:0;height:28px;align-items:center;border-bottom:1px solid #6B5F58}
+.ccard .crow.a{top:38px}
+.ccard .crow.a span{letter-spacing:.02em}
+.lf .ltape{position:absolute;width:62px;height:20px;background:rgba(201,178,128,.62);box-shadow:0 1px 1px rgba(60,40,20,.12)}
+.dcard{position:absolute;left:24px;top:318px;width:208px;height:166px;background:#F3EEDD;border-radius:3px;transform:rotate(1.6deg);box-shadow:0 1px 1.5px rgba(40,25,20,.22),0 10px 16px -8px rgba(40,25,20,.32)}
+.dcard video{position:absolute;left:7px;top:7px;width:194px;height:109px;object-fit:cover;border-radius:3px;background:#BDBBB6;display:block}
+.dcard .cbx{position:absolute;left:7px;right:7px;top:124px;bottom:9px;border:1px solid #6B5F58;outline:1px solid #6B5F58;outline-offset:2px;display:flex;align-items:center;gap:12px;padding:0 9px;font:400 7.5px/1 var(--plex);letter-spacing:.12em;text-transform:uppercase;color:#3E3936}
+
 .bzhold{position:relative}
 .bzbook{filter:none}
 .bzhold{box-shadow:0 2px 3px rgba(40,25,20,.2),0 40px 60px -20px rgba(30,20,15,.5);border-radius:3px}
@@ -1696,17 +1731,11 @@ function bookZoomIn(book){
   z.animate([{background:"rgba(40,33,28,0)"},{background:"rgba(40,33,28,.42)"}],{duration:420,fill:"both"});
   let scNow=sc;
   z.addEventListener("click",e=>{
-    if(copy.dataset.s==="-1"){ /* the cover swings open onto the first spread */
+    if(BZ&&BZ.busy) return;
+    if(copy.dataset.s==="-1"){ /* the cover opens and the booklet unfolds */
+      if(BZ.fold){ bookZoomOut(); return; }
       if(!e.target.closest(".bzbook")){ bookZoomOut(); return; }
-      SFX.flip&&SFX.flip();
-      copy.style.transformOrigin="0 50%";
-      copy.animate([{transform:`scale(${scNow}) rotateY(0deg)`,opacity:1},{transform:`scale(${scNow}) rotateY(-80deg)`,opacity:0}],{duration:420,easing:"cubic-bezier(.5,0,.6,1)",fill:"forwards"}).finished.then(()=>{
-        const W2=580,H2=404, sc2=Math.min(innerWidth*.9/W2, innerHeight*.86/H2, 2.2); scNow=sc2;
-        copy.getAnimations().forEach(a=>a.cancel());
-        copy.dataset.s="0"; copy.classList.remove("gcover"); copy.style.width=W2+"px"; copy.style.height=H2+"px"; copy.style.transformOrigin="0 0"; copy.style.transform=`scale(${sc2})`;
-        copy.innerHTML=spreadHTML(0,pkey); holder.style.width=W2*sc2+"px"; holder.style.height=H2*sc2+"px";
-        holder.animate([{opacity:0,transform:"rotate(-1deg) scale(.97)"},{opacity:1,transform:"rotate(-1deg)"}],{duration:320,fill:"both"});
-      });
+      BZ.busy=true; BZ.fold=unfoldGame(holder,scNow); setTimeout(()=>{ if(BZ) BZ.busy=false; },2300);
       return; }
     const pg=e.target.closest(".bzbook .wpage"); if(!pg){ bookZoomOut(); return; }
     const cur=+copy.dataset.s, nx=pg.classList.contains("r")?cur+1:cur-1;
@@ -1716,7 +1745,8 @@ function bookZoomIn(book){
   BZ={z,holder,book};
 }
 function bookZoomOut(){
-  if(!BZ) return; const {z,holder,book}=BZ; BZ=null; SFX.fclose();
+  if(!BZ||BZ.busy) return;
+  if(BZ.fold){ const f=BZ.fold; BZ.fold=null; BZ.busy=true; SFX.flip&&SFX.flip(); f().then(()=>{ BZ.busy=false; bookZoomOut(); }); return; } const {z,holder,book}=BZ; BZ=null; SFX.fclose();
   const from=book.getBoundingClientRect(), to=holder.getBoundingClientRect(), k=Math.min(from.width/to.width,from.height/to.height), r0=PROJ[book.dataset.p||"watch"].book;
   const a=holder.animate([{transform:"rotate(-1deg)"},{transform:`translate(${from.left+from.width/2-(to.left+to.width/2)}px,${from.top+from.height/2-(to.top+to.height/2)}px) scale(${k}) rotate(${r0}deg)`,opacity:.4}],{duration:480,easing:"cubic-bezier(.4,0,.3,1)",fill:"both"});
   z.animate([{background:"rgba(40,33,28,.42)"},{background:"rgba(40,33,28,0)"}],{duration:420,fill:"both"});
@@ -1744,6 +1774,78 @@ function flipTo(book,nx,dir){
   const turn=leaf.animate([{transform:"rotateY(0deg)"},{transform:`rotateY(${dir>0?-180:180}deg)`}],{duration:780,easing:"cubic-bezier(.45,.05,.3,1)",fill:"forwards"});
   shade.animate([{opacity:0},{opacity:.55,offset:.5},{opacity:0}],{duration:780,fill:"forwards"});
   turn.finished.then(()=>{ book.dataset.s=nx; book.innerHTML=spreadHTML(nx,book.dataset.p); FLIPPING=false; });
+}
+
+const CHARS=[["chef","Chef","The player: a cheerful chef who loves to cook."],
+  ["girl","Little Girl","Excited and in a hurry for her first burger."],
+  ["regular","The Regular","Calm and patient. Orders the same thing every day."],
+  ["diner","Picky Diner","Sends it back unless every layer is just right."]];
+function lepoHTML(){
+  const card=([k,n,a],d)=>`<div class="ccard" data-d="${d}" style="z-index:${9-d}"><div class="cph"><img src="${MEDIA}jinjin-tian-game-char-${k}.webp" alt="${n}"></div>
+    <div class="cbx"><div class="crow n"><i>Name</i><b>${n}</b></div><div class="crow a"><i>About</i><span>${a}</span></div></div></div>`;
+  const N=GAME_NOTES;
+  const f1=`<i class="ll" style="left:42px;height:482px"></i><i class="lx" style="left:42.5px;top:482px"></i>
+    <span class="ln" style="left:24px;top:46px">1</span><b class="lh" style="left:58px;top:88px">The World</b>
+    <p class="lt" style="left:78px;top:196px;width:104px">${N[0][1]} ${N[1][1]}</p>`;
+  const f2=`<i class="ll" style="left:45px;height:470px"></i><i class="lx" style="left:45.5px;top:470px"></i>
+    <span class="ln" style="left:22px;top:138px">2</span><b class="lh" style="left:60px;top:180px">Character Modeling</b>
+    <p class="lt" style="right:68px;top:258px;width:106px;text-align:right">${N[2][1]} I kept the forms simple and let colour carry the character.</p>`;
+  const f3="", cards=`<div class="lcards">${CHARS.map((c,i)=>card(c,i)).join("")}<i class="ltape" style="left:192px;top:24px;transform:rotate(-3deg);z-index:20"></i></div>`;
+  const f4=`<i class="ll" style="left:55px;height:244px"></i>
+    <p class="lt" style="left:64px;top:128px;width:150px">Teammates kept losing materials when they imported my models into Unity. ${N[3][1].replace("To import cleanly into Unity, every","So every")}</p>
+    <span class="ln" style="left:36px;top:246px">3</span><b class="lh" style="left:70px;top:288px">Challenges &amp; Solutions</b>
+    <div class="dcard"><video muted loop playsinline preload="none" poster="${MEDIA}jinjin-tian-game-demo-poster.webp" src="${MEDIA}jinjin-tian-game-demo.mp4"></video>
+      <div class="cbx"><span>Name</span><span>Final Demo</span></div></div><i class="ltape" style="left:90px;top:308px;transform:rotate(4deg)"></i>`;
+  const P=(c,front,back,kids="")=>`<div class="lp ${c}"><div class="lf">${front}<i class="lsh"></i></div><div class="lb">${back}<i class="lsh"></i></div>${kids}</div>`;
+  return `<div class="lstage">${P("p2",f2,"",P("p1",f1,`<div class="gcover" style="position:absolute;inset:0">${coverHTML()}</div>`)+P("p3",f3,"",cards+P("p4",f4,"")))}</div>`;
+}
+/* fan the character cards; a click sends the front card to the back */
+function fanCards(st,spread){
+  st.querySelectorAll(".ccard").forEach(c=>{ const d=+c.dataset.d;
+    c.style.zIndex=9-d; c.style.transform=spread?`translateX(${-9*d}px) rotate(${-3.2*d}deg)`:"none"; }); }
+function cycleCards(st){
+  if(st.dataset.busy) return; st.dataset.busy=1;
+  const cs=[...st.querySelectorAll(".ccard")], top=cs.find(c=>c.dataset.d==="0");
+  SFX.flip&&SFX.flip();
+  top.style.transition="transform .26s cubic-bezier(.4,0,.6,1)"; top.style.transform="translate(70px,-46px) rotate(9deg)";
+  setTimeout(()=>{ cs.forEach(c=>c.dataset.d=(+c.dataset.d+cs.length-1)%cs.length); top.style.transition=""; fanCards(st,true);
+    setTimeout(()=>delete st.dataset.busy,460); },270);
+}
+/* unfold: the cover swings open to the left, then the two folded panels open out to the right */
+function unfoldGame(holder,scNow){
+  const PW=255,PH=500,W=4*PW, sc2=Math.min(innerWidth*.88/W, innerHeight*.8/PH, 1.6);
+  const Hw=W*sc2, Hh=PH*sc2;
+  holder.getAnimations().forEach(a=>a.cancel()); holder.style.transform="rotate(-1deg)";
+  holder.classList.add("lepo"); holder.style.width=Hw+"px"; holder.style.height=Hh+"px"; holder.innerHTML=lepoHTML();
+  const st=holder.querySelector(".lstage"), p1=st.querySelector(".p1"), p3=st.querySelector(".p3"), p4=st.querySelector(".p4");
+  const t0=`translate(${Hw/2-1.5*PW*scNow}px,${Hh/2-PH/2*scNow}px) scale(${scNow})`, t1=`translate(0px,0px) scale(${sc2})`;
+  const R={p1:-5,p3:0,p4:-6}, F={p1:178.5,p3:178,p4:-177};
+  const pose=(a,b,c)=>{ p1.style.transform=`rotateY(${a}deg)`; p3.style.transform=`rotateY(${b}deg)`; p4.style.transform=`rotateY(${c}deg)`; };
+  pose(F.p1,F.p3,F.p4); st.style.transform=t0; fanCards(st,false);
+  const sh=(el,d,dl)=>el.querySelectorAll(":scope>.lf>.lsh,:scope>.lb>.lsh").forEach(x=>x.animate([{opacity:0},{opacity:.45,offset:.5},{opacity:0}],{duration:d,delay:dl,fill:"both"}));
+  const ez="cubic-bezier(.35,.05,.25,1)";
+  const swing=(el,a,b,d,dl)=>{ sh(el,d,dl); return el.animate([{transform:`rotateY(${a}deg)`},{transform:`rotateY(${b+(b<0?-6:6)}deg)`,offset:.82},{transform:`rotateY(${b}deg)`}],{duration:d,delay:dl,easing:ez,fill:"both"}); };
+  SFX.flip&&SFX.flip();
+  st.animate([{transform:t0},{transform:t1}],{duration:1500,easing:"cubic-bezier(.4,0,.2,1)",fill:"both"});
+  swing(p1,F.p1,R.p1,950,0);
+  setTimeout(()=>SFX.flip&&SFX.flip(),700); swing(p3,F.p3,R.p3,900,700);
+  setTimeout(()=>SFX.flip&&SFX.flip(),1350);
+  const last=swing(p4,F.p4,R.p4,900,1350);
+  last.finished.then(()=>{ fanCards(st,true); const v=st.querySelector("video"); v&&v.play().catch(()=>{}); });
+  st.addEventListener("click",e=>{ const c=e.target.closest(".ccard"); if(c){ e.stopPropagation(); cycleCards(st); } else if(e.target.closest(".lp")) e.stopPropagation(); });
+  /* folding back up before the cover returns to the desk */
+  return ()=>new Promise(res=>{
+    const v=st.querySelector("video"); v&&v.pause(); fanCards(st,false);
+    st.getAnimations({subtree:true}).forEach(a=>{ a.commitStyles?.(); a.cancel(); });
+    const d=520, o={duration:d,easing:"cubic-bezier(.5,0,.5,1)",fill:"both"};
+    p4.animate([{transform:`rotateY(${R.p4}deg)`},{transform:`rotateY(${F.p4}deg)`}],o);
+    p3.animate([{transform:`rotateY(${R.p3}deg)`},{transform:`rotateY(${F.p3}deg)`}],{...o,delay:120});
+    p1.animate([{transform:`rotateY(${R.p1}deg)`},{transform:`rotateY(${F.p1}deg)`}],{...o,delay:200});
+    st.animate([{transform:t1},{transform:t0}],{duration:d+200,easing:"cubic-bezier(.4,0,.3,1)",fill:"both"}).finished.then(()=>{
+      holder.classList.remove("lepo"); holder.style.width=PW*scNow+"px"; holder.style.height=PH*scNow+"px";
+      holder.innerHTML=`<div class="wbook bzbook gcover" style="position:relative;left:auto;top:auto;width:${PW}px;height:${PH}px;transform-origin:0 0;transform:scale(${scNow})">${coverHTML()}</div>`;
+      res(); });
+  });
 }
 /* Tutorial Poster: clipped on top of the Product Poster page — first the notes sheet, then the poster; tab 01 takes them off again */
 const CLIP_SVG=`<svg width="60" height="61" viewBox="0 0 70 71" fill="none" aria-hidden="true"><path d="M26.6284 15.081L60.5298 46.2556C69.7757 54.7577 59.1771 66.2834 49.9312 57.7813L10.6364 21.6471C-2.4619 9.60239 12.1112 -6.24542 25.2095 5.7993L37.8463 16.2036" stroke-width="3" stroke="#9E7B70" style="filter:drop-shadow(0 4px 2px rgba(0,0,0,.25))"/></svg>`;
