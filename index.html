@@ -1530,7 +1530,7 @@ const GAME_NOTES=[
   ["Team pipeline","To import cleanly into Unity, every asset shipped as a Blender file with its own texture folder, so no materials went missing across the team."]];
 const PROJ={
   watch:{notes:WATCH_NOTES,sum:"A smartwatch concept that reads focus through the skin.",book:-3,card:5,poster:{t:"Focus Watch",s:"Wear your focus.",k:"Sapphire · Steel · Leather"}},
-  game:{notes:GAME_NOTES,sum:"Environment and characters for our team's Unity game.",book:-.5,card:-5.5}};
+  game:{notes:GAME_NOTES,sum:"Environment and characters for our team's Unity game.",book:3.5,card:-5.5}};
 const WATCH_SPREADS=[0,1];
 function spreadHTML(k,p){
   const P=PROJ[p||"watch"];
@@ -1549,8 +1549,7 @@ function watchHTML(){
 function coverHTML(){
   return `<i class="gl s1"></i><i class="gl s2"></i><i class="gl s3"></i><b class="gw g1">Game</b><b class="gw g2">Assets</b><span class="gcs">Case Study</span><p class="gsum">${PROJ.game.sum}</p>`; }
 function gameHTML(){
-  return `<div class="wbook gcover" data-p="game" data-s="-1" style="--r:-.5deg;left:844px;top:388px;width:255px;height:500px">${coverHTML()}</div>
-    <i class="gkraft" style="left:624px;top:452px;width:376px;height:418px"></i>
+  return `<div class="wbook gcover" data-p="game" data-s="-1" style="--r:3.5deg;left:806px;top:398px;width:255px;height:500px">${coverHTML()}</div>
     <div class="wcard" data-p="game" style="--r:-5.5deg;left:634px;top:443px;width:376px;height:418px">
       <div class="wshot"><div class="w3d still"><img src="${MEDIA}jinjin-tian-game-assets-still.webp" alt="Burger stall world for our Unity game, rendered in Blender"></div></div>
       <span class="wcap">03 &nbsp;/&nbsp; Game Assets</span></div>
